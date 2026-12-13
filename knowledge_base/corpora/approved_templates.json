@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "SRC-TPL-SOP-001",
+    "corpus": "approved_templates",
+    "title": "Approved Institutional Crisis SOP Chapter Structure Template",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Quality Assurance Office",
+    "date": "2026-01-10",
+    "provision": "Template TPL-SOP-2026 §1: Mandatory Operational Fields & Evidence Citation Format",
+    "url": "https://synthetic.ait-campus.example.edu/templates/sop-chapter-v1",
+    "jurisdiction": "IN",
+    "authority_tier": 5,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-01", "CH-02", "CH-03", "CH-04", "CH-06", "CH-07"],
+    "content": "Every operational SOP chapter must specify: chapter_id, title, objective, scope_and_triggers, primary_roles, step_by_step_procedures (numbered, actionable, with explicit decision triggers), escalation_and_handoff, legal_and_privacy_controls, evidence_citations (mapping claims to active [SRC-*] IDs), and synthetic_verification_scenario."
+  },
+  {
+    "chunk_id": "SRC-TPL-POSTVENTION-002",
+    "corpus": "approved_templates",
+    "title": "Approved Safe Campus Communication & Drill Audit Template",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Wellness & Safety Office",
+    "date": "2026-01-10",
+    "provision": "Template TPL-DRILL-2026 §2: Semester Gatekeeper Drill & Safe Messaging Checklist",
+    "url": "https://synthetic.ait-campus.example.edu/templates/drill-postvention-v1",
+    "jurisdiction": "IN",
+    "authority_tier": 5,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-07"],
+    "content": "Approved template for semester-wise crisis tabletop drills (hostel, lab, exam-season scenarios) and safe campus messaging checks: verify zero graphic details, zero speculation on causes, prominent inclusion of Tele-MANAS (14416 / 1800-891-4416) and Campus Counselling helpline, and documented corrective action log without real student names."
+  }
+]

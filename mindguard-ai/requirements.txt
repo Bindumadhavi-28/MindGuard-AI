@@ -1,0 +1,7 @@
+streamlit==1.64.0
+pandas==2.2.3
+scikit-learn==1.6.1
+groq==1.7.0
+python-dotenv==1.0.1
+pypdf==7.0.0
+pytest>=8.0.0

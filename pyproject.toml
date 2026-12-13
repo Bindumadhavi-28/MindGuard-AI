@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mental-wellness-sop-pipeline"
+version = "1.0.0"
+description = "Mental Wellness Crisis Response SOP Pipeline with Hybrid RAG, Multi-Agent Generation/Audit/Repair, Groq Llama Integration, and Deterministic Mock Mode"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "groq==1.7.0",
+    "pydantic==2.14.3",
+    "python-dotenv==1.0.1",
+    "rich==15.0.0",
+    "Flask==3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+crisis-sop = "sop_pipeline.cli:main"
+crisis-sop-web = "sop_pipeline.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

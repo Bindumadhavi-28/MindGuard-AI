@@ -1,0 +1,32 @@
+{
+  "institution_name": "Apex Institute of Technology (AIT) — Synthetic Engineering Campus",
+  "synthetic_notice": "ALL INSTITUTIONAL NAMES, ROLES, EXTENSIONS, AND EMAILS BELOW ARE 100% SYNTHETIC PLACEHOLDER INSTITUTIONAL FIXTURES FOR TECHNICAL ASSESSMENT.",
+  "version": "2026.1.0",
+  "contacts": [
+    {
+      "role": "Campus Medical & Ambulance Desk (24x7)",
+      "extension": "EXT-1000 / +91-80-0000-1000 (Synthetic)",
+      "location": "AIT Health Centre, Ground Floor"
+    },
+    {
+      "role": "Duty Psychological Counsellor (24x7 On-Call)",
+      "extension": "EXT-1001 / wellness-oncall@ait-campus.example.edu",
+      "location": "Student Wellness & Counselling Cell, Block C"
+    },
+    {
+      "role": "Chief Hostel Warden (24x7 Residential Desk)",
+      "extension": "EXT-1002 / chiefwarden@ait-campus.example.edu",
+      "location": "Residential Hostel Administration Block"
+    },
+    {
+      "role": "Campus Security Control Room",
+      "extension": "EXT-1003 / security@ait-campus.example.edu",
+      "location": "Main Gate Security Post"
+    },
+    {
+      "role": "Designated Partner Emergency Hospital (Synthetic)",
+      "extension": "EXT-1004 / +91-80-0000-1004 (Synthetic)",
+      "location": "St. Jude Synthetic Medical Centre (2.4 km from Campus)"
+    }
+  ]
+}

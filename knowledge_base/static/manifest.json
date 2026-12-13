@@ -1,0 +1,24 @@
+{
+  "manifest_version": "2026.1.0",
+  "min_supported_version": "2026.1.0",
+  "effective_date": "2026-01-15",
+  "jurisdiction": "IN",
+  "required_evidence_ids": [
+    "SRC-MHCA-2017-S115",
+    "SRC-MHCA-2017-S94",
+    "SRC-MHCA-2017-S23",
+    "SRC-MHCA-2017-S21",
+    "SRC-TELEMANAS-14416",
+    "SRC-UGC-ANTIRAGGING-2009"
+  ],
+  "files": {
+    "canonical_statutory_directory.json": {
+      "version": "2026.1.0",
+      "sha256": "38c14a8eb3ed43be72693cfb4863ca192a1a3c11c4ec64921841324cd164386a"
+    },
+    "synthetic_campus_registry.json": {
+      "version": "2026.1.0",
+      "sha256": "42290607c76b1e5241d0dbb1717a50c62f4c1f6ac1c452470aad75c4ab9439ce"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_id": "SRC-AIT-TRIAGE-001",
+    "corpus": "institutional_operational",
+    "title": "AIT (Synthetic) Campus Crisis Triage & Emergency Sequencing Policy",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Student Wellness Governance Board",
+    "date": "2026-01-15",
+    "provision": "Policy AIT-SOP-01 §2.1: Life-Safety First Sequencing Rule",
+    "url": "https://synthetic.ait-campus.example.edu/policies/crisis-triage-01",
+    "jurisdiction": "IN",
+    "authority_tier": 4,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-01", "CH-02", "CH-03"],
+    "content": "EMERGENCY SEQUENCING RULE (AIT-SOP-01): In any Tier-1 acute self-harm, medical emergency, or active suicide crisis, life-safety stabilization, immediate 112/campus ambulance dispatch, and continuous supervised safety accompaniment MUST occur BEFORE administrative reporting, academic dean notification, or disciplinary/inquiry logging. No responder may delay medical transfer for administrative sign-off."
+  },
+  {
+    "chunk_id": "SRC-AIT-HOSTEL-002",
+    "corpus": "institutional_operational",
+    "title": "AIT (Synthetic) Hostel, Laboratory & Classroom First-Responder Protocol",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Residential & Campus Safety Office",
+    "date": "2026-01-15",
+    "provision": "Policy AIT-SOP-02 §3.1-3.4: Hostel Warden, Lab In-Charge & Security Coordination",
+    "url": "https://synthetic.ait-campus.example.edu/policies/hostel-responder-02",
+    "jurisdiction": "IN",
+    "authority_tier": 4,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-02", "CH-03", "CH-07"],
+    "content": "When a distress or crisis event occurs in a hostel block, chemistry/workshop lab, or academic building: (1) ensure immediate physical safety and remove/restrict access to hazardous items or unsecured heights, (2) keep a trained staff member or warden present—never leave an acutely distressed student alone, (3) clear onlookers to preserve dignity and privacy, (4) summon the 24x7 Campus Medical Unit and Duty Counsellor, and (5) transition via quiet escort or ambulance to the designated emergency hospital."
+  },
+  {
+    "chunk_id": "SRC-AIT-DATA-003",
+    "corpus": "institutional_operational",
+    "title": "AIT (Synthetic) Sealed Wellness Record & Nominated Representative Handling",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Counselling & Ethics Committee",
+    "date": "2026-01-15",
+    "provision": "Policy AIT-SOP-03 §4.1-4.3: Segregation of Clinical Notes from Academic ERP",
+    "url": "https://synthetic.ait-campus.example.edu/policies/data-privacy-03",
+    "jurisdiction": "IN",
+    "authority_tier": 4,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-04", "CH-06"],
+    "content": "Clinical crisis logs, counselling notes, and medical transfer records must be stored exclusively in the Counselling Cell's encrypted, role-restricted Wellness Vault—never in general academic ERP, hostel notice logs, or departmental WhatsApp groups. Academic departments receive only non-clinical administrative advisories ('medical accommodation approved for dates X-Y') without diagnosis or incident details."
+  },
+  {
+    "chunk_id": "SRC-AIT-REINT-004",
+    "corpus": "institutional_operational",
+    "title": "AIT (Synthetic) Post-Crisis Academic Accommodation & Follow-Up Schedule",
+    "publisher": "Apex Institute of Technology (Synthetic Institution) — Dean Academic Affairs & Wellness Cell",
+    "date": "2026-01-15",
+    "provision": "Policy AIT-SOP-04 §5.1-5.4: Structured 24h/72h/7d/30d Follow-Up & Exam Flexibility",
+    "url": "https://synthetic.ait-campus.example.edu/policies/reintegration-04",
+    "jurisdiction": "IN",
+    "authority_tier": 4,
+    "status": "active",
+    "version": "1.0.0",
+    "chapters": ["CH-06", "CH-07"],
+    "content": "Following crisis stabilization or hospital discharge, the Student Wellness Cell initiates a structured check-in cadence at 24 hours, 72 hours, 7 days, and 30 days, coordinates a voluntary Return-to-Campus Support Plan with the student and nominated representative, and grants non-punitive attendance condonation, deferred lab/mid-semester exams, and workload pacing."
+  }
+]

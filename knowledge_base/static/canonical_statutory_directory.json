@@ -1,0 +1,77 @@
+{
+  "chapter_id": "CH-05",
+  "title": "Mandatory Statutory Helplines, Legal Provisions & Verified Emergency Directory",
+  "source_type": "STATIC_CANONICAL",
+  "version": "2026.1.0",
+  "effective_date": "2026-01-15",
+  "jurisdiction": "IN",
+  "objective": "Provide immutable, audit-verified statutory helplines, emergency legal provisions, and institutional escalation contacts that must never be paraphrased or invented by generative models.",
+  "required_evidence_ids": [
+    "SRC-MHCA-2017-S115",
+    "SRC-MHCA-2017-S94",
+    "SRC-MHCA-2017-S23",
+    "SRC-MHCA-2017-S21",
+    "SRC-TELEMANAS-14416",
+    "SRC-UGC-ANTIRAGGING-2009"
+  ],
+  "emergency_helplines": [
+    {
+      "service_name": "National Emergency Response Support System (ERSS)",
+      "number": "112",
+      "availability": "24x7 Toll-Free",
+      "use_case": "Immediate life-safety crisis, ambulance/police dispatch, acute self-harm emergency",
+      "source_id": "SRC-AIT-TRIAGE-001"
+    },
+    {
+      "service_name": "Tele-MANAS (Ministry of Health & Family Welfare, GoI)",
+      "number": "14416 / 1800-891-4416",
+      "availability": "24x7 Toll-Free",
+      "use_case": "Immediate tele-mental health crisis counseling and psychiatric tele-consultation",
+      "source_id": "SRC-TELEMANAS-14416",
+      "url": "https://telemanas.mohfw.gov.in"
+    },
+    {
+      "service_name": "UGC National Anti-Ragging Helpline",
+      "number": "1800-180-5522",
+      "availability": "24x7 Toll-Free",
+      "use_case": "Hostel or campus ragging causing psychological distress or safety risk",
+      "source_id": "SRC-UGC-ANTIRAGGING-2009",
+      "url": "https://www.antiragging.in"
+    }
+  ],
+  "statutory_provisions": [
+    {
+      "statute": "Mental Healthcare Act, 2017 (Act No. 10 of 2017)",
+      "section": "Section 115(1)-(2)",
+      "mandate": "Presumption of severe stress in suicide attempt; non-punitive care, treatment, and rehabilitation duty.",
+      "source_id": "SRC-MHCA-2017-S115",
+      "date": "2017-04-07",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+    },
+    {
+      "statute": "Mental Healthcare Act, 2017 (Act No. 10 of 2017)",
+      "section": "Section 94(1)-(4)",
+      "mandate": "Emergency medical/mental health treatment up to 72 hours (or until formal mental health establishment assessment) without prior consent when required to prevent death, irreversible harm, or serious self-harm; ECT excluded.",
+      "source_id": "SRC-MHCA-2017-S94",
+      "date": "2017-04-07",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+    },
+    {
+      "statute": "Mental Healthcare Act, 2017 (Act No. 10 of 2017)",
+      "section": "Section 23(1)-(2)",
+      "mandate": "Right to confidentiality of mental health records, subject only to narrow exceptions (nominated representative, treating clinicians, imminent threat to life/harm, or competent Board/Court orders).",
+      "source_id": "SRC-MHCA-2017-S23",
+      "date": "2017-04-07",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+    },
+    {
+      "statute": "Mental Healthcare Act, 2017 (Act No. 10 of 2017)",
+      "section": "Section 21(1)",
+      "mandate": "Right to equality and non-discrimination between mental illness and physical illness in healthcare and institutional support.",
+      "source_id": "SRC-MHCA-2017-S21",
+      "date": "2017-04-07",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+    }
+  ],
+  "canonical_emergency_sequencing_rule": "LIFE_SAFETY_FIRST: Stabilize physical safety and dispatch 112 / Campus Medical Ambulance BEFORE administrative notification, dean escalation, or documentation."
+}

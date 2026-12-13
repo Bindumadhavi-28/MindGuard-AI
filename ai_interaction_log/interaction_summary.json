@@ -1,0 +1,26 @@
+{
+  "assessment": "Mental Wellness Crisis Response SOP Pipeline",
+  "disclosure_date": "2026-12-11",
+  "tools": [
+    {
+      "tool": "Antigravity Agentic IDE",
+      "model": "Gemini 4 Hydrogen (High)",
+      "subagents_used": [
+        {
+          "role": "Form Question Reader",
+          "purpose": "Read multi-page Google Form requirements without submitting"
+        }
+      ],
+      "tasks_assisted": [
+        "Authoritative legal/public-health source verification (MHCA 2017, UGC, MoHFW NSPS, Tele-MANAS, MoE UMMEED, WHO PFA/LIVE LIFE)",
+        "Pipeline architecture and Pydantic schema implementation",
+        "Pure-Python hybrid BM25 + TF-IDF RAG, sanitizer, and abstention gates",
+        "Groq Llama 3.3 provider and deterministic MockProvider with 13 fault hooks",
+        "Unit and end-to-end fault-injection test suite",
+        "Operator, developer, technical design, and form submission documentation"
+      ],
+      "verification_performed": "All 16 tests executed locally via python -m unittest discover -s tests -v and CLI workflows verified end-to-end."
+    }
+  ],
+  "synthetic_data_attestation": "No real student, patient, personal, or confidential data was used in prompts, corpora, tests, or outputs."
+}

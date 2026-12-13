@@ -1,0 +1,90 @@
+[
+  {
+    "doc_id": "SOP-FICTIONAL-01",
+    "title": "Fictional Campus Crisis Intake & Immediate Safety Escalation Protocol (Sample SOP)",
+    "issuing_organization": "Apex Institute of Technology — Fictional Demonstration Wellness Office",
+    "publication_date": "2026-01-15",
+    "section_reference": "Fictional Demo SOP §1.1–1.4 (Not Official Law or Policy)",
+    "url": "Unverified / Fictional Demonstration Document",
+    "verification_status": "Fictional Demonstration Sample",
+    "category": "Emergency Escalation",
+    "text": "FICTIONAL SAMPLE SOP FOR DEMONSTRATION ONLY: When a fictional student expresses explicit self-harm, suicidal intent, or acute physical danger, non-clinical staff must not leave the person alone, must immediately involve a qualified human responder or campus medical officer, and must follow the organization's emergency escalation procedure before administrative reporting. Staff must never diagnose conditions or declare a distressed person safe."
+  },
+  {
+    "doc_id": "SOP-FICTIONAL-02",
+    "title": "Fictional Academic Stress, Sleep Disruption & Supportive Check-In Guide (Sample SOP)",
+    "issuing_organization": "Apex Institute of Technology — Fictional Demonstration Counselling Cell",
+    "publication_date": "2026-01-15",
+    "section_reference": "Fictional Demo SOP §2.1–2.3 (Not Official Law or Policy)",
+    "url": "Unverified / Fictional Demonstration Document",
+    "verification_status": "Fictional Demonstration Sample",
+    "category": "Emotional Distress",
+    "text": "FICTIONAL SAMPLE SOP FOR DEMONSTRATION ONLY: When a student reports feeling overwhelmed with studies, trouble sleeping, burnout, or hopelessness without explicit imminent danger indicators, responders should listen calmly without judgment, avoid clinical advice, offer connection to a qualified campus counselor or helpline, and route the record for qualified human review."
+  },
+  {
+    "doc_id": "SOP-FICTIONAL-03",
+    "title": "Fictional Hostel Harassment & Protective Separation Workflow (Sample SOP)",
+    "issuing_organization": "Apex Institute of Technology — Fictional Demonstration Residential Office",
+    "publication_date": "2026-01-15",
+    "section_reference": "Fictional Demo SOP §3.1–3.2 (Not Official Law or Policy)",
+    "url": "Unverified / Fictional Demonstration Document",
+    "verification_status": "Fictional Demonstration Sample",
+    "category": "Hostel / Peer Safety",
+    "text": "FICTIONAL SAMPLE SOP FOR DEMONSTRATION ONLY: For reports of hostel bullying, ragging, or peer harassment causing acute distress, staff should prioritize immediate physical separation into a safe private space, avoid confrontation or group messaging, offer supportive listening, and escalate promptly to the qualified human duty warden and anti-ragging / wellness coordinator."
+  },
+  {
+    "doc_id": "SOP-FICTIONAL-04",
+    "title": "Fictional Wellness Record Privacy & Non-Clinical Referral Standard (Sample SOP)",
+    "issuing_organization": "Apex Institute of Technology — Fictional Demonstration Ethics Committee",
+    "publication_date": "2026-01-15",
+    "section_reference": "Fictional Demo SOP §4.1–4.3 (Not Official Law or Policy)",
+    "url": "Unverified / Fictional Demonstration Document",
+    "verification_status": "Fictional Demonstration Sample",
+    "category": "Privacy & Records",
+    "text": "FICTIONAL SAMPLE SOP FOR DEMONSTRATION ONLY: Operational SOP workflows must not collect or store real student names, personal phone numbers, email addresses, or clinical diagnoses in demonstration logs. All referrals to academic departments must remain non-clinical."
+  },
+  {
+    "doc_id": "REF-MHCA-2017-S115",
+    "title": "The Mental Healthcare Act, 2017 (Act No. 10 of 2017)",
+    "issuing_organization": "Ministry of Law and Justice, Government of India (India Code)",
+    "publication_date": "2017-04-07",
+    "section_reference": "Section 115(1)-(2): Presumption of severe stress in case of attempt to commit suicide",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf",
+    "verification_status": "Verified Public Statutory Reference",
+    "category": "Emergency Escalation",
+    "text": "Section 115 of the Mental Healthcare Act, 2017 establishes a presumption of severe stress in cases of attempt to commit suicide and emphasizes care, treatment, and rehabilitation rather than punitive action. Section 94 addresses emergency medical treatment by a registered medical practitioner up to 72 hours, and Section 23 protects mental healthcare confidentiality subject to narrow harm-prevention exceptions."
+  },
+  {
+    "doc_id": "REF-TELEMANAS-14416",
+    "title": "Tele-MANAS (Tele Mental Health Assistance and Networking Across States)",
+    "issuing_organization": "Ministry of Health and Family Welfare (MoHFW), Government of India",
+    "publication_date": "2022-10-10",
+    "section_reference": "24/7 National Toll-Free Helpline (14416 / 1800-891-4416)",
+    "url": "https://telemanas.mohfw.gov.in",
+    "verification_status": "Verified Public Health Reference",
+    "category": "Emotional Distress",
+    "text": "Tele-MANAS provides 24/7 toll-free tele-mental health support across India via 14416 and 1800-891-4416, connecting callers to trained counselors and mental health specialists for crisis support and appropriate care referrals."
+  },
+  {
+    "doc_id": "REF-WHO-PFA-2011",
+    "title": "Psychological First Aid: Guide for Field Workers",
+    "issuing_organization": "World Health Organization (WHO), War Trauma Foundation, World Vision International",
+    "publication_date": "2011-01-01",
+    "section_reference": "Chapter 3: Action Principles (Prepare, Look, Listen, Link), ISBN 978-92-4-154820-5",
+    "url": "https://www.who.int/publications/i/item/9789241548205",
+    "verification_status": "Verified Public Health Reference",
+    "category": "Emotional Distress",
+    "text": "WHO Psychological First Aid outlines humane, non-intrusive support through Prepare, Look, Listen, and Link: check immediate safety and acute distress (Look), listen calmly without pressuring or judging (Listen), and connect people to basic needs, trusted social support, and qualified professional services (Link). It is not clinical diagnosis or therapy."
+  },
+  {
+    "doc_id": "REF-MOE-UMMEED-2023",
+    "title": "UMMEED Guidelines (Understand, Motivate, Manage, Empathise, Empower, Develop)",
+    "issuing_organization": "Ministry of Education (MoE) / Manodarpan Cell, NCERT, Government of India",
+    "publication_date": "2023-09-01",
+    "section_reference": "Early Identification, Gatekeeper Support & Help-Seeking Pathways",
+    "url": "https://dsel.education.gov.in",
+    "verification_status": "Verified Public Policy Reference",
+    "category": "Academic & Preventive",
+    "text": "UMMEED encourages educational communities to train staff and peers as gatekeepers to recognize early distress signals such as sudden withdrawal, sleep changes, or expressions of hopelessness, eliminate public shaming, and display verified helpline pathways for timely human support."
+  }
+]
