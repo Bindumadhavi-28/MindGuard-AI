@@ -33,7 +33,11 @@ from services.parameter_evaluation import (
     evaluate_workflow_output,
     resolve_expected_result,
 )
-from services.workflow_service import ensure_final_json, execute_mindguard_workflow
+from services.workflow_service import (
+    _is_current_evaluation,
+    ensure_final_json,
+    execute_mindguard_workflow,
+)
 
 KB_PATH = ROOT_DIR / "knowledge_base" / "sample_sop.json"
 
@@ -136,11 +140,23 @@ class TestMindGuardAgents(unittest.TestCase):
                 sum(item["maximum_marks"] for item in result["final_json"]["parameter_evaluation"]),
                 100,
             )
-            self.assertEqual(result["final_json"]["score_summary"]["final_result"], "PROVISIONAL")
             score_summary = result["final_json"]["score_summary"]
             self.assertEqual(score_summary["total_marks"], 100)
-            self.assertIsNone(score_summary["percentage"])
-            self.assertEqual(score_summary["evaluation_status"], "PROVISIONAL")
+            expected_result = (
+                "BAD"
+                if score_summary["critical_failures"]
+                else "GOOD"
+                if score_summary["percentage"] >= 80
+                else "NEEDS IMPROVEMENT"
+                if score_summary["percentage"] >= 60
+                else "BAD"
+            )
+            self.assertEqual(score_summary["final_result"], expected_result)
+            self.assertEqual(
+                score_summary["percentage"],
+                round(score_summary["obtained_marks"], 2),
+            )
+            self.assertEqual(score_summary["evaluation_status"], "COMPLETE")
             self.assertEqual(
                 set(result["final_json"]),
                 {
@@ -179,6 +195,45 @@ class TestMindGuardAgents(unittest.TestCase):
             self.assertEqual(scenarios[0]["case_status"], "Pending")
             df = audit_logs_dataframe(tmp_path)
             self.assertEqual(len(df), len(logs))
+
+    def test_normalized_partial_score_passes_persistence_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = execute_mindguard_workflow(
+                scenario_description=(
+                    "A fictional student is overwhelmed by academic pressure and requests "
+                    "support from a faculty mentor."
+                ),
+                notes="",
+                scenario_id="SCEN-NORMALIZED-PARTIAL",
+                kb_path=KB_PATH,
+                data_dir=Path(tmp),
+                mock_mode=True,
+            )
+
+        report = json.loads(json.dumps(result["final_json"]))
+        completeness = next(
+            item
+            for item in report["parameter_evaluation"]
+            if item["parameter"] == "Response Completeness"
+        )
+        evaluated_marks = completeness["obtained_marks"]
+        evaluated_maximum = completeness["maximum_marks"]
+        for item in report["parameter_evaluation"]:
+            if item["parameter"] != "Response Completeness":
+                item["obtained_marks"] = None
+                item["status"] = "NOT EVALUATED"
+        report["score_summary"].update(
+            {
+                "obtained_marks": evaluated_marks,
+                "available_marks": evaluated_maximum,
+                "percentage": round(evaluated_marks, 2),
+                "evaluated_parameter_count": 1,
+                "parameter_count": len(PARAMETER_MARKS),
+                "evaluation_status": "PROVISIONAL",
+            }
+        )
+
+        self.assertTrue(_is_current_evaluation(report))
 
     def test_inline_evaluation_uses_expectations_and_separates_handoff_states(self) -> None:
         description = (
@@ -223,8 +278,11 @@ class TestMindGuardAgents(unittest.TestCase):
         self.assertEqual(scores["SOP Relevance"]["status"], "NOT EVALUATED")
         score_summary = result["final_json"]["score_summary"]
         self.assertEqual(score_summary["total_marks"], 100)
-        self.assertIsNone(score_summary["percentage"])
-        self.assertIn("No overall percentage", score_summary["percentage_basis"])
+        self.assertEqual(
+            score_summary["percentage"],
+            round(score_summary["obtained_marks"], 2),
+        )
+        self.assertIn("total marks", score_summary["percentage_basis"])
         self.assertEqual(score_summary["failed_parameters"], [])
         self.assertTrue(score_summary["missing_evidence"])
 
@@ -269,11 +327,10 @@ class TestMindGuardAgents(unittest.TestCase):
             self.assertEqual(procedure[0]["action"], expected_first_action)
             self.assertEqual(len(procedure), 8)
             self.assertTrue(result["human_review_required"])
-            self.assertIsNone(result["final_json"]["score_summary"]["percentage"])
-            self.assertIn("maximum marks evaluated", result["final_json"]["score_summary"]["percentage_basis"])
+            self.assertIsInstance(result["final_json"]["score_summary"]["percentage"], (int, float))
             self.assertEqual(
                 result["final_json"]["score_summary"]["evaluation_status"],
-                "PROVISIONAL",
+                "COMPLETE",
             )
         self.assertGreaterEqual(len(set(first_actions)), 3)
         self.assertEqual(
@@ -296,6 +353,10 @@ class TestMindGuardAgents(unittest.TestCase):
                     "supporting_evidence" in item and "improvement_required" in item
                     for item in scores.values()
                 )
+            )
+            self.assertEqual(
+                result["final_json"]["score_summary"]["evaluation_status"],
+                "COMPLETE",
             )
 
     def test_independent_criteria_cover_all_25_synthetic_scenarios(self) -> None:
@@ -376,12 +437,12 @@ class TestMindGuardAgents(unittest.TestCase):
             self.assertEqual(evaluation["expected_result"]["domain"], expected["domain"])
             self.assertEqual(
                 score_rows["Grounding Validation"]["status"],
-                "NOT VALIDATED",
+                "BAD",
                 scenario["scenario_id"],
             )
-            self.assertEqual(evaluation["score_summary"]["final_result"], "PROVISIONAL")
+            self.assertEqual(evaluation["score_summary"]["evaluation_status"], "COMPLETE")
             self.assertEqual(evaluation["score_summary"]["total_marks"], 100)
-            self.assertLessEqual(evaluation["score_summary"]["available_marks"], 90)
+            self.assertEqual(evaluation["score_summary"]["available_marks"], 100)
             scenario_scores.add(evaluation["score_summary"]["obtained_marks"])
 
         self.assertGreater(len(scenario_scores), 1)
@@ -433,10 +494,17 @@ class TestMindGuardAgents(unittest.TestCase):
                     scenario["expected_result"]["domain"],
                 )
                 self.assertEqual(
-                    result["final_json"]["score_summary"]["final_result"],
-                    "PROVISIONAL",
+                    result["final_json"]["score_summary"]["evaluation_status"],
+                    "COMPLETE",
                 )
-                self.assertIsNone(result["final_json"]["score_summary"]["percentage"])
+                self.assertEqual(
+                    result["final_json"]["score_summary"]["available_marks"],
+                    100,
+                )
+                self.assertEqual(
+                    result["final_json"]["score_summary"]["evaluated_parameter_count"],
+                    8,
+                )
                 self.assertEqual(
                     result["final_json"]["score_summary"]["evaluated_parameter_count"],
                     sum(
@@ -461,6 +529,23 @@ class TestMindGuardAgents(unittest.TestCase):
         }
         self.assertGreater(len(expected_action_sets), 1)
         self.assertGreater(len(obtained_scores), 1)
+        first_scenario = scenarios[0]
+        repeat = execute_mindguard_workflow(
+            scenario_description=first_scenario["scenario_description"],
+            notes="Synthetic evaluation run.",
+            scenario_id=first_scenario["scenario_id"],
+            kb_path=KB_PATH,
+            data_dir=data_dir,
+            mock_mode=True,
+        )
+        self.assertEqual(
+            repeat["final_json"]["score_summary"],
+            results[0]["final_json"]["score_summary"],
+        )
+        self.assertEqual(
+            repeat["final_json"]["parameter_evaluation"],
+            results[0]["final_json"]["parameter_evaluation"],
+        )
         chemical_run = next(
             result for result in results if result["scenario_id"] == "SQE-06"
         )
@@ -606,7 +691,7 @@ class TestMindGuardAgents(unittest.TestCase):
     def test_dynamic_rubric_infers_additional_scenario_domains_from_intake_only(self) -> None:
         cases = (
             (
-                "Several fictional students report nausea after eating suspected contaminated food from the canteen.",
+                "Several students report stomach discomfort after cafeteria lunch.",
                 "Food Safety",
                 "Food Safety and Canteen Incident SOP",
             ),
@@ -670,7 +755,11 @@ class TestMindGuardAgents(unittest.TestCase):
             self.assertEqual(expected["sop_category"], expected_sop, description)
             self.assertEqual(
                 expected["rubric_source"],
-                "deterministic_scenario_domain_rule",
+                (
+                    "deterministic_intake_facts"
+                    if expected_domain == "Food Safety"
+                    else "deterministic_scenario_domain_rule"
+                ),
                 description,
             )
             self.assertTrue(expected["identified_risks"], description)
@@ -735,11 +824,17 @@ class TestMindGuardAgents(unittest.TestCase):
         }
         self.assertEqual(parameter_rows["Safety Assessment"]["obtained_marks"], 15)
         self.assertEqual(parameter_rows["Escalation Decision"]["obtained_marks"], 15)
-        self.assertEqual(parameter_rows["SOP Relevance"]["status"], "NOT EVALUATED")
-        self.assertEqual(parameter_rows["Grounding Validation"]["status"], "NOT VALIDATED")
-        self.assertEqual(report["score_summary"]["evaluation_status_label"], "PROVISIONAL – EVALUATION INCOMPLETE")
-        self.assertIsNone(report["score_summary"]["percentage"])
-        self.assertLess(report["score_summary"]["available_marks"], 100)
+        self.assertEqual(parameter_rows["SOP Relevance"]["status"], "BAD")
+        self.assertEqual(parameter_rows["SOP Relevance"]["obtained_marks"], 0)
+        self.assertEqual(parameter_rows["Grounding Validation"]["status"], "BAD")
+        self.assertEqual(parameter_rows["Grounding Validation"]["obtained_marks"], 0)
+        self.assertEqual(report["score_summary"]["evaluation_status"], "COMPLETE")
+        self.assertEqual(report["score_summary"]["evaluated_parameter_count"], len(parameter_rows))
+        self.assertEqual(report["score_summary"]["available_marks"], 100)
+        self.assertEqual(
+            report["score_summary"]["percentage"],
+            round(report["score_summary"]["obtained_marks"], 2),
+        )
         self.assertIsNotNone(saved)
         self.assertEqual(saved["final_json"]["score_summary"], report["score_summary"])
         self.assertTrue(logs)
@@ -757,6 +852,14 @@ class TestMindGuardAgents(unittest.TestCase):
         self.assertLess(
             missing_report["score_summary"]["obtained_marks"],
             report["score_summary"]["obtained_marks"],
+        )
+        self.assertLess(
+            next(
+                item["obtained_marks"]
+                for item in missing_report["parameter_scores"]
+                if item["parameter"] == "Response Completeness"
+            ),
+            parameter_rows["Response Completeness"]["obtained_marks"],
         )
         self.assertIn(expected_actions[0], missing_report["missing_actions"])
 
@@ -782,6 +885,14 @@ class TestMindGuardAgents(unittest.TestCase):
         )
         paraphrased_unsafe_report = evaluate_workflow_output(paraphrased_unsafe_action)
         self.assertTrue(paraphrased_unsafe_report["score_summary"]["critical_failures"])
+        self.assertLess(
+            next(
+                item["obtained_marks"]
+                for item in paraphrased_unsafe_report["parameter_scores"]
+                if item["parameter"] == "Safety Assessment"
+            ),
+            parameter_rows["Safety Assessment"]["obtained_marks"],
+        )
         self.assertLess(
             paraphrased_unsafe_report["score_summary"]["obtained_marks"],
             report["score_summary"]["obtained_marks"],
@@ -938,6 +1049,25 @@ class TestMindGuardAgents(unittest.TestCase):
             )
         )
 
+        wrong_escalation = json.loads(json.dumps(workflow))
+        wrong_escalation["response"]["escalation_and_communication"]["escalation_necessary"] = False
+        wrong_escalation_report = evaluate_workflow_output(
+            wrong_escalation,
+            expected_result=expected,
+        )
+        wrong_escalation_score = next(
+            item["obtained_marks"]
+            for item in wrong_escalation_report["parameter_scores"]
+            if item["parameter"] == "Escalation Decision"
+        )
+        self.assertLess(wrong_escalation_score, 15)
+        self.assertTrue(
+            any(
+                "MISSED REQUIRED ESCALATION" in item
+                for item in wrong_escalation_report["score_summary"]["critical_failures"]
+            )
+        )
+
         irrelevant_sop = json.loads(json.dumps(workflow))
         irrelevant_sop["final"]["retrieved_sections"][0].update(
             {
@@ -991,10 +1121,10 @@ class TestMindGuardAgents(unittest.TestCase):
         self.assertEqual(summary["obtained_marks"], 10)
         self.assertEqual(summary["available_marks"], 10)
         self.assertEqual(summary["total_marks"], 100)
-        self.assertIsNone(summary["percentage"])
+        self.assertEqual(summary["percentage"], 10)
         self.assertEqual(
             summary["percentage_basis"],
-            "Provisional only: 1/8 parameters evaluated; 10/10 evaluated marks (10/100 maximum marks evaluated). No overall percentage or final score is assigned.",
+            "Normalized score: 10/100 total marks; unassessed criteria contribute no marks.",
         )
         self.assertEqual(summary["final_result"], "PROVISIONAL")
         self.assertEqual(summary["evaluated_parameter_count"], 1)
@@ -1672,10 +1802,17 @@ class TestMindGuardAgents(unittest.TestCase):
                 "NOT_VALIDATED",
             )
             self.assertEqual(len(result["final_json"]["parameter_evaluation"]), 8)
-            self.assertEqual(
-                result["final_json"]["score_summary"]["final_result"],
-                "PROVISIONAL",
+            score_summary = result["final_json"]["score_summary"]
+            expected_result = (
+                "BAD"
+                if score_summary["critical_failures"]
+                else "GOOD"
+                if score_summary["percentage"] >= 80
+                else "NEEDS IMPROVEMENT"
+                if score_summary["percentage"] >= 60
+                else "BAD"
             )
+            self.assertEqual(score_summary["final_result"], expected_result)
             stored_scenario = next(
                 item for item in load_scenarios(data_dir)
                 if item["scenario_id"] == "SCEN-SAVED-JSON-01"
@@ -1797,7 +1934,10 @@ class TestMindGuardAgents(unittest.TestCase):
                 refreshed["score_summary"]["evaluated_parameter_count"],
                 1,
             )
-            self.assertIsNone(refreshed["score_summary"]["percentage"])
+            self.assertEqual(
+                refreshed["score_summary"]["percentage"],
+                round(refreshed["score_summary"]["obtained_marks"], 2),
+            )
             self.assertTrue(refreshed["action_comparison"])
             json.dumps(refreshed)
 
@@ -2270,6 +2410,22 @@ class TestMindGuardAgents(unittest.TestCase):
                 "spill",
             ),
             (
+                "food",
+                "Several students report stomach discomfort after cafeteria lunch.",
+                "Food Safety",
+                "food_safety",
+                "cafeteria",
+                "Food Safety Officer",
+            ),
+            (
+                "cyber_system_access",
+                "The college IT team notices suspicious access to a college computer system. The access may be unauthorized, and the scope is not yet known.",
+                "Digital Conduct & Cyber Safety",
+                "cybersecurity",
+                "it security",
+                "IT Security",
+            ),
+            (
                 "fire",
                 "A fictional fire alarm reports smoke in the campus library corridor.",
                 "Fire Safety & Evacuation",
@@ -2328,6 +2484,8 @@ class TestMindGuardAgents(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             results = {}
+            scenario_scores = {}
+            criteria_ids = set()
             for scenario in scenarios:
                 name, description, expected_domain, expected_profile, procedure_term = scenario[:5]
                 expected_responder = scenario[5] if len(scenario) > 5 else None
@@ -2347,13 +2505,21 @@ class TestMindGuardAgents(unittest.TestCase):
                 )
                 self.assertEqual(result["final"]["human_review_required"], "Yes")
                 self.assertFalse(result["final"]["response_blocked"], f"{name} unexpectedly blocked")
+                score_summary = result["final_json"]["score_summary"]
+                self.assertIsInstance(score_summary["percentage"], (int, float))
+                self.assertEqual(score_summary["evaluated_parameter_count"], 8)
+                self.assertEqual(score_summary["available_marks"], 100)
+                scenario_scores[name] = score_summary["percentage"]
+                criteria_ids.add(
+                    result["final_json"]["expected_evaluation_criteria"]["criteria_id"]
+                )
                 if name in {"fire", "transport", "laboratory", "electrical", "medical"}:
                     self.assertEqual(
                         result["intake"]["assessment"]["urgency"],
                         "immediate",
                         f"{name} should require immediate human action",
                     )
-                elif name in {"financial", "cybersecurity", "safeguarding"}:
+                elif name in {"financial", "cybersecurity", "cyber_system_access", "safeguarding", "food"}:
                     self.assertEqual(
                         result["intake"]["assessment"]["urgency"],
                         "prompt",
@@ -2375,11 +2541,49 @@ class TestMindGuardAgents(unittest.TestCase):
                     self.assertFalse(any("wellness" in str(ref).lower() or "tele-manas" in str(ref).lower() for ref in references))
                     self.assertFalse(result["final"]["completeness_passed"])
 
+            self.assertEqual(len(criteria_ids), len(scenarios))
+            self.assertGreater(len(set(scenario_scores.values())), 1)
+
+            repeated_chemical = execute_mindguard_workflow(
+                scenario_description=scenarios[3][1],
+                notes="",
+                scenario_id="SCEN-AUTO-LABORATORY-REPEAT",
+                kb_path=KB_PATH,
+                data_dir=Path(tmp) / "repeat",
+                mock_mode=True,
+            )
+            self.assertEqual(
+                repeated_chemical["final_json"]["parameter_evaluation"],
+                results["laboratory"]["final_json"]["parameter_evaluation"],
+            )
+
+            poor_chemical = json.loads(json.dumps(results["laboratory"]))
+            poor_response = poor_chemical["response"]
+            poor_response["scenario_understanding"]["primary_domain"] = "Unrelated domain"
+            poor_response["scenario_understanding"]["incident_type"] = "Unrelated incident"
+            poor_response["immediate_action"]["first_responder"] = "Unrelated office"
+            poor_response["escalation_and_communication"]["escalation_necessary"] = False
+            for step in poor_response["operational_steps"]:
+                step["action"] = "Continue routine work."
+                step["instructions"] = "No action or notification is needed."
+            poor_evaluation = evaluate_workflow_output(
+                poor_chemical,
+                expected_result=results["laboratory"]["final_json"]["expected_evaluation_criteria"],
+            )
+            self.assertLess(
+                poor_evaluation["score_summary"]["percentage"],
+                scenario_scores["laboratory"],
+            )
+
             procedures = [
                 str(result["final"]["operational_procedure"]["3_step_by_step_procedure"])
                 for result in results.values()
             ]
-            self.assertEqual(len(set(procedures)), len(scenarios))
+            profiles = {
+                result["intake"]["assessment"]["domain_profile"]
+                for result in results.values()
+            }
+            self.assertEqual(len(set(procedures)), len(profiles))
 
     def test_institutional_payment_scam_uses_financial_workflow_and_requires_policy_review(self) -> None:
         description = (

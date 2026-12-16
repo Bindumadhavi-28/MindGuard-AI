@@ -13,6 +13,7 @@ _DEPARTMENT_BY_PROFILE = {
     "electrical_infrastructure": "Facilities or electrical-safety function designated locally",
     "fire_safety_incident": "Building or fire-safety function designated locally",
     "medical_emergency": "Medical services or event-health function designated locally",
+    "food_safety": "Food-safety or cafeteria function designated locally",
     "financial_fraud_response": "Finance/accounts function designated locally",
     "digital_privacy": "Privacy or safeguarding function designated locally",
     "cybersecurity": "Information-technology security function designated locally",
@@ -245,6 +246,41 @@ _PROFILE_PROCEDURES: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "escalation": (
             "A collapse, unresponsiveness, breathing difficulty, seizure, or other reported urgent condition requires immediate qualified medical response."
+        ,),
+    },
+    "food_safety": {
+        "actions": (
+            "Record the reported shared meal, timing, and number of people reporting symptoms without claiming a cause",
+            "Notify the designated food-safety or cafeteria authority with the reported facts",
+            "Stop serving or consuming the specifically suspected food through the approved local process",
+            "Do not taste, test, or handle suspected food, containers, or samples",
+            "Refer people reporting symptoms for qualified medical assessment through the verified local route",
+            "Use verified urgent procedures if anyone reports severe symptoms or immediate danger",
+            "Have qualified personnel decide any restriction, investigation, or return to service",
+            "Document reports, notifications, responsible persons, and follow-up for human review",
+        ),
+        "instructions": (
+            "Record the meal or food item if known, approximate time, number of reports, and stated symptoms. Do not infer or claim a cause.",
+            "Promptly notify the locally designated food-safety officer or cafeteria manager using the verified reporting route.",
+            "If a specific food is reasonably suspected, stop its service or consumption through the locally approved process; authorized personnel decide any broader restriction.",
+            "Do not taste, test, collect, or handle suspected food, containers, or samples. Preserve records only as directed by authorized personnel.",
+            "People reporting symptoms should be referred for qualified medical assessment through the verified local route. Do not diagnose or provide treatment instructions.",
+            "If anyone reports severe symptoms, collapse, breathing difficulty, or immediate danger, use verified urgent procedures and qualified responders.",
+            "Qualified food-safety or institutional personnel determine any inspection, restriction, investigation, and return-to-service decision.",
+            "Document reported facts, notifications, responsible persons, handoff, and follow-up without stating an unconfirmed cause.",
+        ),
+        "owners": (
+            "Food Safety Officer / Canteen Manager (confirm locally)",
+            "Food Safety Officer / Canteen Manager (confirm locally)",
+            "Authorized cafeteria or food-safety personnel",
+            "Qualified food-safety personnel",
+            "Qualified medical responder",
+            "Qualified local emergency responder",
+            "Authorized food-safety personnel",
+            "Authorized human case reviewer",
+        ),
+        "escalation": (
+            "Multiple symptom reports after a shared meal require prompt review by the designated food-safety or cafeteria authority; severe symptoms or immediate danger require qualified medical response through verified local procedures."
         ,),
     },
     "financial_fraud_response": {

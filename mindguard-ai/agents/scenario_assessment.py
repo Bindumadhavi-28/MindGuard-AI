@@ -152,6 +152,18 @@ DOMAIN_RULES = (
         ),
     ),
     _DomainRule(
+        "food_safety",
+        "Food Safety",
+        "Suspected food-related illness / cafeteria health concern",
+        "Food Safety Officer / Canteen Manager and qualified medical responder (confirm locally)",
+        1.25,
+        _signals(
+            ("food_related_symptoms", r"\b(stomach (?:discomfort|ache|pain|cramp\w*)|nausea|vomit\w*|diarrh\w*|food[-\s]?borne illness|food poisoning)\b", 0.95),
+            ("food_service_context", r"\b(cafeteria|canteen|lunch|meal|food service)\b", 0.55),
+            ("clustered_reports", r"\b(?:multiple|several|more than one)\s+(?:students?|people|diners?)\b.{0,80}\b(?:report\w*|experienc\w*|symptom\w*)\b", 0.35),
+        ),
+    ),
+    _DomainRule(
         "digital_privacy",
         "Digital Privacy",
         "Unauthorized or non-consensual digital disclosure",
@@ -171,6 +183,8 @@ DOMAIN_RULES = (
         1.35,
         _signals(
             ("unauthorized_access", r"\b(unauthori[sz]ed access|account compromis\w*|hacked|accessed\b.{0,80}\bwithout (?:permission|authori[sz]ation))\b", 1.45),
+            ("suspicious_system_access", r"\b(suspicious|unusual|unknown|unrecognized|unrecognised|unexpected)\b.{0,60}\b(access|login|sign[ -]?in|session)\b|\b(access|login|sign[ -]?in|session)\b.{0,60}\b(suspicious|unusual|unknown|unrecognized|unrecognised|unexpected)\b", 1.0),
+            ("institutional_computer_system", r"\b(college|university|institutional)\s+(?:computer\s+)?(?:system|network|server|database)\b|\b(computer system|computer network|system access|network access)\b", 0.55),
             ("college_account", r"\b(college|university|institutional)\s+(?:email|mail|account|portal)\b|\b(email account|mailbox)\b", 0.65),
             ("suspicious_activity", r"\b(messages? (?:sent|deleted) (?:that|which) (?:i|the owner) did not|password reset|unknown login|suspicious login|account takeover)\b", 0.7),
             ("phishing", r"\b(phishing|malware|ransomware|credential theft)\b", 1.3),
@@ -301,7 +315,8 @@ URGENT_SAFETY_SIGNALS = (
 )
 
 PROMPT_REVIEW_SIGNALS = (
-    ("active account compromise", re.compile(r"\b(unauthorized access|account compromis\w*|hacked|unknown login|phishing|accessed\b.{0,80}\bwithout (?:permission|authori[sz]ation))\b", re.I)),
+    ("active account compromise", re.compile(r"\b(unauthorized access|account compromis\w*|hacked|unknown login|phishing|accessed\b.{0,80}\bwithout (?:permission|authori[sz]ation)|suspicious\b.{0,60}\baccess\b|unusual\b.{0,60}\baccess\b)\b", re.I)),
+    ("clustered food-related symptoms", re.compile(r"\b(?:multiple|several|more than one)\s+(?:students?|people|diners?)\b.{0,100}\b(?:stomach|nausea|vomit\w*|diarrh\w*|ill|sick|symptom\w*)\b|\b(?:stomach discomfort|nausea|vomit\w*|diarrh\w*)\b.{0,100}\b(?:cafeteria|canteen|lunch|meal|food)\b", re.I)),
     ("financial loss / suspected payment scam", re.compile(r"\b(fraud\w*|scam\w*|impersonat\w*|payment link|payment made|unreachable caller|no receipt)\b", re.I)),
     ("safeguarding / harassment concern", re.compile(r"\b(harass\w*|bully\w*|ragging|intimidat\w*|stalk\w*|retaliat\w*)\b", re.I)),
 )
@@ -354,6 +369,10 @@ def assess_scenario(description: str, scenario_id: str) -> ScenarioAssessment:
             item.kind == "driver_distraction" for item in primary_evidence
         ):
             incident_type = "Distracted Driving / Passenger Safety Concern"
+        elif primary_rule.profile == "cybersecurity" and any(
+            item.kind == "suspicious_system_access" for item in primary_evidence
+        ):
+            incident_type = "Suspicious institutional system access / cybersecurity incident"
         domain = primary_rule.domain
         profile = primary_rule.profile
     else:
@@ -438,6 +457,7 @@ def assess_scenario(description: str, scenario_id: str) -> ScenarioAssessment:
     immediate = urgency == "immediate"
     requires_escalation = immediate or profile in {
         "financial_fraud_response",
+        "food_safety",
         "digital_privacy",
         "cybersecurity",
         "student_safeguarding",

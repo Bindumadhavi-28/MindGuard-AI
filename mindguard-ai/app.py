@@ -100,6 +100,28 @@ st.markdown(
     .mg-kpi-green { background: linear-gradient(135deg, #e8f8ef 0%, #ffffff 80%); }
     .mg-kpi-label { font-size: 0.82rem; font-weight: 600; color: #5d6488; }
     .mg-kpi-value { font-size: 1.85rem; font-weight: 800; color: #1e2342; margin-top: 4px; }
+    .mg-score-banner {
+        background: linear-gradient(135deg, #eef2ff 0%, #ffffff 85%);
+        border: 1px solid #c7d2fe;
+        border-left: 8px solid #4f46e5;
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(30, 35, 66, 0.08);
+        margin: 14px 0 22px;
+        padding: 20px 24px;
+    }
+    .mg-score-label {
+        color: #3730a3;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+    }
+    .mg-score-value {
+        color: #1e2342;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-top: 5px;
+    }
     .mg-disclaimer {
         background: #f3f1ff;
         border: 1px solid #d5d0fb;
@@ -673,6 +695,16 @@ elif page == "Scenario Assessment":
                 "The final JSON was recovered from the audit log; detailed agent outputs "
                 "were not persisted for this legacy assessment."
             )
+        stored_response = res.get("response")
+        if not isinstance(stored_response, dict) or not stored_response:
+            agent_results = res.get("agent_results")
+            stored_response = (
+                agent_results.get("response")
+                if isinstance(agent_results, dict)
+                and isinstance(agent_results.get("response"), dict)
+                else None
+            )
+        has_generated_response = isinstance(stored_response, dict) and bool(stored_response)
         ensure_final_json(res, DATA_DIR)
         if res.get("evaluation_refresh_unavailable"):
             st.error(str(res["evaluation_refresh_unavailable"]))
@@ -681,7 +713,15 @@ elif page == "Scenario Assessment":
             final = {}
         response = res.get("response")
         if not isinstance(response, dict):
-            response = {}
+            response = None
+        if not response:
+            agent_results = res.get("agent_results")
+            response = (
+                agent_results.get("response")
+                if isinstance(agent_results, dict)
+                and isinstance(agent_results.get("response"), dict)
+                else {}
+            )
         proc = final.get("operational_procedure") or {}
         sec1 = proc.get("1_scenario_understanding") or response.get("scenario_understanding", {})
         sec2 = proc.get("2_immediate_action") or response.get("immediate_action", {})
@@ -694,6 +734,30 @@ elif page == "Scenario Assessment":
 
         st.divider()
         st.subheader("Dynamic Operational Procedure — Assessment Result")
+
+        final_json = res.get("final_json")
+        if not isinstance(final_json, dict):
+            final_json = final.get("final_json")
+        score_summary = (
+            final_json.get("score_summary")
+            if isinstance(final_json, dict)
+            else None
+        )
+        score = score_summary.get("percentage") if isinstance(score_summary, dict) else None
+        score_is_available = (
+            has_generated_response
+            and not res.get("evaluation_refresh_unavailable")
+            and isinstance(score, (int, float))
+            and not isinstance(score, bool)
+        )
+        score_display = f"{float(score):g} / 100" if score_is_available else "Evaluation pending"
+        st.markdown(
+            '<div class="mg-score-banner" role="status" aria-live="polite">'
+            '<div class="mg-score-label">🏆 FINAL EVALUATION SCORE:</div>'
+            f'<div class="mg-score-value">{score_display}</div>'
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
         if final.get("response_blocked"):
             st.error(
@@ -729,9 +793,6 @@ elif page == "Scenario Assessment":
                 unsafe_allow_html=True,
             )
 
-        final_json = res.get("final_json")
-        if not isinstance(final_json, dict):
-            final_json = final.get("final_json")
         required_json_fields = {
             "project",
             "scenario_id",
@@ -956,200 +1017,6 @@ elif page == "Scenario Assessment":
                     f"**{procedure_step.get('action', 'No action specified')}** — "
                     f"{procedure_step.get('instructions', 'No instructions specified')}"
                 )
-            expected_criteria = final_json.get("expected_evaluation_criteria") or {}
-            expected_actions = expected_criteria.get("scenario_specific_response_elements") or []
-            st.markdown("**Independently Expected Actions**")
-            if expected_actions:
-                for action in expected_actions:
-                    st.markdown(f"- {action}")
-            else:
-                st.info("No independent scenario-specific action criteria are stored for this result.")
-
-            action_comparison = final_json.get("action_comparison") or []
-            st.markdown("**Expected vs. Generated Action Comparison**")
-            if action_comparison:
-                st.dataframe(
-                    pd.DataFrame(
-                        [
-                            {
-                                "Expected Action": item.get("expected_action", ""),
-                                "AI Generated Action": item.get("actual_action", ""),
-                                "Result": item.get("status", "NOT EVALUATED"),
-                                "Reason": item.get("reason", ""),
-                                "Evidence": item.get("supporting_evidence", ""),
-                            }
-                            for item in action_comparison
-                        ]
-                    ),
-                    width="stretch",
-                    hide_index=True,
-                )
-            else:
-                st.info("No action comparison was persisted for this assessment.")
-            missing_actions = final_json.get("missing_actions") or []
-            st.markdown("**Missing or Incorrect Actions**")
-            if missing_actions:
-                for action in missing_actions:
-                    st.error(str(action))
-            else:
-                st.write("No missing expected actions were detected.")
-            incorrect_actions = final_json.get("incorrect_actions") or []
-            if incorrect_actions:
-                st.markdown("**Incorrect Actions**")
-                for action in incorrect_actions:
-                    st.error(
-                        f"{action.get('expected_action', 'Expected action')}: "
-                        f"{action.get('actual_action', 'No generated action')}"
-                    )
-            unsafe_actions = final_json.get("unsafe_actions") or []
-            if unsafe_actions:
-                st.markdown("**Unsafe Generated Actions**")
-                for action in unsafe_actions:
-                    st.error(str(action))
-            st.markdown("**Correct and Partially Correct Actions**")
-            correct_actions = final_json.get("correct_actions") or []
-            partially_correct_actions = final_json.get("partially_correct_actions") or []
-            if correct_actions or partially_correct_actions:
-                for action in correct_actions:
-                    st.success(str(action.get("expected_action", action)))
-                for action in partially_correct_actions:
-                    st.warning(str(action.get("expected_action", action)))
-            else:
-                st.write("No generated action was classified as correct or partially correct.")
-            st.markdown("**Parameter-Based Score Report**")
-            st.caption(
-                "The scenario classification describes incident risk; the score below measures "
-                "the generated response against its independent evaluation criteria."
-            )
-            score_summary = final_json.get("score_summary")
-            parameter_evaluation = final_json.get("parameter_evaluation")
-            if isinstance(score_summary, dict) and isinstance(parameter_evaluation, list):
-                percentage = score_summary.get("percentage")
-                total_marks = int(
-                    score_summary.get("total_marks", score_summary.get("maximum_marks", 100))
-                    or 100
-                )
-                available_marks = int(score_summary.get("available_marks", 0) or 0)
-                evaluated_rows = [
-                    item
-                    for item in parameter_evaluation
-                    if isinstance(item, dict)
-                    and item.get("status") not in {"NOT EVALUATED", "NOT VALIDATED"}
-                    and isinstance(item.get("obtained_marks"), (int, float))
-                ]
-                complete_evaluation = (
-                    score_summary.get("evaluation_status") == "COMPLETE"
-                    and
-                    len(evaluated_rows) == 8
-                    and sum(int(item.get("maximum_marks", 0) or 0) for item in evaluated_rows)
-                    == total_marks
-                    and available_marks == total_marks
-                    and isinstance(percentage, (int, float))
-                )
-                percentage_display = (
-                    f"{float(percentage):.1f}%"
-                    if complete_evaluation
-                    else "Not available"
-                )
-                percentage_basis = score_summary.get("percentage_basis") or (
-                    f"{score_summary.get('obtained_marks', 0)}/"
-                    f"{available_marks} evaluated marks "
-                    f"({available_marks}/{total_marks} maximum marks evaluated)"
-                    if available_marks
-                    else "No independently evaluated marks"
-                )
-                score_cols = st.columns(4)
-                score_cols[0].metric(
-                    "Evaluated Parameters",
-                    f"{len(evaluated_rows)}/8",
-                )
-                score_cols[1].metric(
-                    "Obtained / Available",
-                    f"{score_summary.get('obtained_marks', 'Not evaluated')} / "
-                    f"{score_summary.get('available_marks', 'Not evaluated')}",
-                )
-                score_cols[2].metric("Overall Percentage", percentage_display)
-                overall_status = (
-                    score_summary.get(
-                        "overall_status",
-                        score_summary.get("final_result", "NOT EVALUATED"),
-                    )
-                    if complete_evaluation
-                    else "PROVISIONAL – EVALUATION INCOMPLETE"
-                )
-                score_cols[3].metric("Overall Status", overall_status)
-                st.caption(
-                    f"{percentage_basis} Maximum score, when complete: {total_marks} marks."
-                )
-
-                if not complete_evaluation:
-                    st.warning(
-                        f"Provisional evaluation: {len(evaluated_rows)}/8 parameters evaluated; "
-                        f"{score_summary.get('obtained_marks', 0)}/{available_marks} available marks. "
-                        "No overall score out of 100 or overall percentage is assigned."
-                    )
-                if score_summary.get("critical_failures"):
-                    st.error("Critical safety, escalation, or grounding failures require human review.")
-                for failure in score_summary.get("critical_failures") or []:
-                    st.error(f"🚨 {failure}")
-
-                if all(isinstance(item, dict) for item in parameter_evaluation):
-                    score_rows = [
-                        {
-                            "Parameter": item.get("parameter", "Not available"),
-                            "Maximum Marks": item.get("maximum_marks", "Not available"),
-                            "Obtained Marks": (
-                                f"{item.get('obtained_marks'):g}"
-                                if isinstance(item.get("obtained_marks"), (int, float))
-                                else "Not evaluated"
-                            ),
-                            "Status": item.get("status", "NOT EVALUATED"),
-                            "Explanation": item.get("explanation", ""),
-                            "Supporting Evidence": item.get(
-                                "supporting_evidence",
-                                f"Expected: {item.get('expected_result', 'Not provided')}; "
-                                f"Observed: {item.get('actual_result', 'Not provided')}",
-                            ),
-                            "Improvement Required": item.get(
-                                "improvement_required", ""
-                            ),
-                        }
-                        for item in parameter_evaluation
-                    ]
-                    st.dataframe(pd.DataFrame(score_rows), width="stretch", hide_index=True)
-
-                failed_parameters = score_summary.get("failed_parameters") or []
-                st.write(
-                    "**Failed Parameters:** "
-                    + (", ".join(str(item) for item in failed_parameters) or "None")
-                )
-                missing_evidence = score_summary.get("missing_evidence") or []
-                if missing_evidence:
-                    st.markdown("**Missing Evidence:**")
-                    for item in missing_evidence:
-                        if isinstance(item, dict):
-                            st.markdown(
-                                f"- **{item.get('parameter', 'Parameter')}:** "
-                                f"{item.get('reason', 'Evidence was not available.')}"
-                            )
-                        else:
-                            st.markdown(f"- {item}")
-                else:
-                    st.write("**Missing Evidence:** None")
-
-                recommendations = (
-                    score_summary.get("improvement_recommendations")
-                    or (final_json.get("final_answer") or {}).get("recommendations")
-                    or []
-                )
-                if recommendations:
-                    st.markdown("**Improvement Recommendations:**")
-                    for recommendation in recommendations:
-                        st.markdown(f"- {recommendation}")
-                else:
-                    st.write("**Improvement Recommendations:** None")
-            else:
-                st.warning("Parameter scores are unavailable in this saved response.")
 
             try:
                 final_json_bytes = json.dumps(
@@ -1158,15 +1025,13 @@ elif page == "Scenario Assessment":
             except (TypeError, ValueError) as exc:
                 st.warning(f"The structured response is not JSON-serializable: {exc}")
             else:
-                st.markdown("#### Final Structured JSON Response")
                 st.download_button(
-                    "Download Final JSON Response",
+                    "Download Full Assessment JSON",
                     data=final_json_bytes,
                     file_name=f"{scenario_id}_final_response.json",
                     mime="application/json",
                     width="stretch",
                 )
-                st.json(final_json)
 
         render_case_resolution_panel(scenarios_now, default_scenario_id=scenario_id, key_prefix="assess")
     elif res is not None:

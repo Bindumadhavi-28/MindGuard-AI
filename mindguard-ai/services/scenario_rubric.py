@@ -462,8 +462,8 @@ _ADDITIONAL_DOMAIN_RULES: tuple[dict[str, Any], ...] = (
         "incident_type": "Suspected food contamination / canteen health incident",
         "responder": "Canteen / Food Safety Officer and qualified medical responder (confirm locally)",
         "escalation_required": True,
-        "immediate_pattern": r"\b(ill|sick|vomit\w*|symptom\w*|allergic reaction|breathing difficulty)\b",
-        "pattern": r"\b(food poisoning|food contamination|contaminated food|spoiled food|unsafe meal|suspected food)\b",
+        "immediate_pattern": r"\b(collapse\w*|unconscious|unresponsive|severe allergic reaction|severe breathing difficulty)\b",
+        "pattern": r"\b(food poisoning|food contamination|contaminated food|spoiled food|unsafe meal|suspected food)\b|\b(cafeteria|canteen|lunch|meal|food)\b.{0,100}\b(stomach|nausea|vomit\w*|diarrh\w*|symptom\w*|ill|sick)\b|\b(stomach discomfort|nausea|vomit\w*|diarrh\w*)\b.{0,100}\b(cafeteria|canteen|lunch|meal|food)\b",
         "specific_action": "Assess whether anyone reports symptoms after consuming the suspected food and refer symptoms for qualified medical assessment.",
     },
     {

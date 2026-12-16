@@ -1001,12 +1001,21 @@ def evaluate_workflow_output(
                 elif partial:
                     unapproved_partial_docs.append(document)
             if not approved_documents:
+                unapproved_titles = [
+                    item.get("title", "Untitled SOP")
+                    for item in unapproved_relevant_docs + unapproved_partial_docs
+                ]
+                relevance_reason = (
+                    "Retrieved material is topically relevant but is not approved institutional SOP evidence; "
+                    "it cannot earn SOP relevance marks."
+                    if unapproved_titles
+                    else "No scenario-relevant approved institutional SOP was retrieved; the retrieval result is assessable and receives 0/15."
+                )
                 add(
-                    "SOP Relevance", None, sop_category,
-                    [item.get("title", "Untitled SOP") for item in unapproved_relevant_docs + unapproved_partial_docs]
-                    or "No relevant SOP retrieved",
-                    "NOT EVALUATED",
-                    "Retrieved material is synthetic, unapproved, or absent; SOP relevance cannot receive approved-evidence marks.",
+                    "SOP Relevance", 0, sop_category,
+                    unapproved_titles or "No relevant approved SOP retrieved",
+                    "BAD",
+                    relevance_reason,
                     [
                         {
                             "title": item.get("title"),
@@ -1019,7 +1028,7 @@ def evaluate_workflow_output(
                     "Obtain relevant approved institutional SOP evidence before evaluating SOP relevance.",
                 )
                 recommendations.append(
-                    "Obtain relevant approved institutional SOP evidence before evaluating SOP relevance."
+                    "Retrieve relevant approved institutional SOP evidence; synthetic or unapproved material does not earn relevance marks."
                 )
             elif approved_relevant_docs:
                 marks = 15.0
@@ -1317,10 +1326,10 @@ def evaluate_workflow_output(
             )
         else:
             add(
-                "Grounding Validation", None, required_grounding,
+                "Grounding Validation", 0, required_grounding,
                 f"NOT VALIDATED ({final.get('sop_grounding_status', 'No approved evidence')}; {'Mock Mode' if workflow_output.get('mock_mode', True) else 'approved evidence unavailable'})",
-                "NOT VALIDATED",
-                "No relevant approved SOP evidence validated the generated result; Mock Mode is not real AI or grounding validation.",
+                "BAD",
+                "The grounding check was assessable but no relevant approved SOP evidence validated the generated result; this receives 0/10.",
                 [{"title": item.get("title"), "approval_status": item.get("approval_status")} for item in retrieved] or "No retrieved SOP evidence.",
                 "Obtain and verify relevant approved institutional SOP evidence; do not treat synthetic documents as approved policy.",
             )
@@ -1465,7 +1474,7 @@ def evaluate_workflow_output(
     available = sum(int(item["maximum_marks"]) for item in evaluated)
     maximum = sum(PARAMETER_MARKS.values())
     fully_evaluated = len(evaluated) == len(PARAMETER_MARKS)
-    percentage = round(obtained / maximum * 100, 2) if fully_evaluated else None
+    percentage = round(obtained / maximum * 100, 2) if maximum else None
     if not fully_evaluated:
         final_result = "PROVISIONAL"
     elif critical_failures:
@@ -1500,13 +1509,9 @@ def evaluate_workflow_output(
             "available_marks": available,
             "percentage": percentage,
             "percentage_basis": (
-                f"Overall score: {obtained:g}/{maximum}; all eight parameters evaluated."
-                if fully_evaluated
-                else (
-                    f"Provisional only: {len(evaluated)}/8 parameters evaluated; "
-                    f"{obtained:g}/{available} evaluated marks ({available}/{maximum} maximum marks evaluated). "
-                    "No overall percentage or final score is assigned."
-                )
+                f"Normalized score: {obtained:g}/{maximum} total marks; unassessed criteria contribute no marks."
+                if percentage is not None
+                else "No independently scored marks are available."
             ),
             "evaluated_parameter_count": len(evaluated),
             "parameter_count": len(PARAMETER_MARKS),

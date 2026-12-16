@@ -64,9 +64,9 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
 
     def test_exact_chemical_spill_report_renders_in_streamlit(self) -> None:
         description = (
-            "During a practical session, a laboratory assistant notices an unknown chemical "
-            "liquid spilled near a laboratory workbench. Students are present in the room, "
-            "and the chemical container label is damaged."
+            "During a chemistry practical session, a laboratory assistant notices an unknown "
+            "chemical liquid spilled near a workbench. Several students are present, and the "
+            "chemical container label is damaged. Nobody has reported exposure or injuries."
         )
         with tempfile.TemporaryDirectory() as tmp:
             with patch.dict(
@@ -86,16 +86,27 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
         self.assertFalse(at.exception)
         report = at.session_state["last_result"]["final_json"]
         self.assertEqual(report["scenario"]["domain"], "Laboratory Safety")
-        self.assertEqual(report["score_summary"]["evaluation_status"], "PROVISIONAL")
-        self.assertIsNone(report["score_summary"]["percentage"])
+        self.assertEqual(report["score_summary"]["evaluation_status"], "COMPLETE")
+        self.assertIsInstance(report["score_summary"]["percentage"], (int, float))
         rendered = "\n".join(item.value for item in at.markdown)
-        self.assertIn("Independently Expected Actions", rendered)
-        self.assertIn("Expected vs. Generated Action Comparison", rendered)
-        self.assertIn("Missing or Incorrect Actions", rendered)
-        self.assertIn("safety data sheet", rendered.lower())
-        self.assertIn("SOP Grounding", rendered)
+        self.assertIn("🏆 FINAL EVALUATION SCORE:", rendered)
+        self.assertIn(
+            f"{report['score_summary']['percentage']:g} / 100",
+            rendered,
+        )
+        self.assertNotIn("Independently Expected Actions", rendered)
+        self.assertNotIn("Expected vs. Generated Action Comparison", rendered)
+        self.assertNotIn("Evaluated Parameters", rendered)
+        self.assertNotIn("Overall Percentage", rendered)
+        self.assertNotIn("PROVISIONAL", rendered)
+        self.assertNotIn("parameter_evaluation", rendered)
+        self.assertEqual(rendered.count("FINAL EVALUATION SCORE"), 1)
+        self.assertLess(
+            rendered.index("FINAL EVALUATION SCORE"),
+            rendered.index("1. Scenario Summary"),
+        )
         metrics = "\n".join(f"{item.label}: {item.value}" for item in at.metric)
-        self.assertIn("PROVISIONAL", metrics)
+        self.assertNotIn("Final Evaluation Score", metrics)
 
     def test_all_pages_consecutive_case_selection_and_audit_filters(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,22 +189,15 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                 self.assertIn("1. Scenario Summary", all_md)
                 self.assertIn("4. Detailed Operational Procedure", all_md)
                 self.assertIn("10. Safety Disclaimer", all_md)
-                self.assertIn("Parameter-Based Score Report", all_md)
+                self.assertIn("FINAL EVALUATION SCORE", all_md)
                 self.assertIn("OPERATIONAL PROCEDURE OVERALL EVALUATION", all_md)
-                self.assertIn("Final Structured JSON Response", all_md)
                 self.assertIn("Academic Stress & Student Wellbeing", all_md)
-                self.assertLess(
-                    all_md.index("4. Detailed Operational Procedure"),
-                    all_md.index("Parameter-Based Score Report"),
-                )
-                self.assertLess(
-                    all_md.index("Parameter-Based Score Report"),
-                    all_md.index("Final Structured JSON Response"),
-                )
-                self.assertIn(
-                    "Not Validated – No relevant approved institutional SOP found.",
-                    all_md,
-                )
+                self.assertNotIn("Parameter-Based Score Report", all_md)
+                self.assertNotIn("Expected vs. Generated Action Comparison", all_md)
+                self.assertNotIn("Evaluated Parameters", all_md)
+                self.assertNotIn("Overall Percentage", all_md)
+                self.assertNotIn("parameter_evaluation", all_md)
+                self.assertEqual(all_md.count("FINAL EVALUATION SCORE"), 1)
                 self.assertEqual(len(first_result["final_json"]["parameter_evaluation"]), 8)
                 self.assertEqual(first_result["final_json"]["score_summary"]["maximum_marks"], 100)
                 score_rows = {
@@ -216,7 +220,10 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                         "Response Completeness": 10,
                     },
                 )
-                self.assertEqual(score_rows["SOP Relevance"]["status"], "NOT EVALUATED")
+                self.assertEqual(score_rows["SOP Relevance"]["status"], "BAD")
+                self.assertEqual(score_rows["SOP Relevance"]["obtained_marks"], 0)
+                self.assertEqual(score_rows["Grounding Validation"]["status"], "BAD")
+                self.assertEqual(score_rows["Grounding Validation"]["obtained_marks"], 0)
                 self.assertTrue(
                     all(
                         item["status"]
@@ -238,20 +245,25 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                     score_summary["obtained_marks"],
                     sum(item["obtained_marks"] or 0 for item in evaluated_rows),
                 )
-                self.assertIsNone(score_summary["percentage"])
-                self.assertIn("No overall percentage", score_summary["percentage_basis"])
-                self.assertIn("Expected vs. Generated Action Comparison", all_md)
+                self.assertEqual(
+                    score_summary["percentage"],
+                    score_summary["obtained_marks"],
+                )
                 self.assertIn("failed_parameters", score_summary)
                 self.assertIn("missing_evidence", score_summary)
                 self.assertIn("improvement_recommendations", score_summary)
-                self.assertEqual(
-                    score_summary["final_result"],
-                    "PROVISIONAL",
+                expected_result = (
+                    "BAD"
+                    if score_summary["critical_failures"]
+                    else "GOOD"
+                    if score_summary["percentage"] >= 80
+                    else "NEEDS IMPROVEMENT"
+                    if score_summary["percentage"] >= 60
+                    else "BAD"
                 )
-                self.assertIn(
-                    "Overall Percentage",
-                    "\n".join(item.label for item in at.metric),
-                )
+                self.assertEqual(score_summary["final_result"], expected_result)
+                self.assertIn("FINAL EVALUATION SCORE", all_md)
+                self.assertIn(f"{score_summary['percentage']:g} / 100", all_md)
 
                 at.session_state["last_result"] = None
                 at.run()
@@ -262,10 +274,26 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                     at.session_state["last_result"]["final_json"]["scenario_id"],
                     first_sid,
                 )
-                self.assertIn(
-                    "Parameter-Based Score Report",
-                    "\n".join(item.value for item in at.markdown),
+                saved_rendered = "\n".join(item.value for item in at.markdown)
+                self.assertIn("FINAL EVALUATION SCORE", saved_rendered)
+                self.assertNotIn("Evaluated Parameters", saved_rendered)
+
+                missing_response_result = copy.deepcopy(first_result)
+                missing_response_result.pop("response", None)
+                missing_response_result.pop("agent_results", None)
+                at.session_state["last_result"] = missing_response_result
+                at.run()
+                self.assertFalse(at.exception)
+                pending_rendered = "\n".join(item.value for item in at.markdown)
+                self.assertIn("Evaluation pending", pending_rendered)
+                self.assertNotIn(
+                    f'{score_summary["percentage"]:g} / 100',
+                    pending_rendered,
                 )
+
+                at.session_state["last_result"] = first_result
+                at.run()
+                self.assertFalse(at.exception)
 
                 partial_result = copy.deepcopy(first_result)
                 partial_json = partial_result["final_json"]
@@ -282,7 +310,7 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                         "available_marks": 10,
                         "total_marks": 100,
                         "maximum_marks": 100,
-                        "percentage": 100,
+                        "percentage": 10,
                         "percentage_basis": (
                             "Provisional only: 1/8 parameters evaluated; 10/10 evaluated marks "
                             "(10/100 maximum marks evaluated). No overall percentage or final score is assigned."
@@ -296,19 +324,16 @@ class TestMindGuardStreamlitUI(unittest.TestCase):
                 at.session_state["last_result"] = partial_result
                 at.run()
                 self.assertFalse(at.exception)
-                metrics = {item.label: item.value for item in at.metric}
-                self.assertEqual(metrics["Overall Status"], "PROVISIONAL – EVALUATION INCOMPLETE")
-                self.assertEqual(metrics["Overall Percentage"], "Not available")
-                partial_captions = "\n".join(item.value for item in at.caption)
                 refreshed_summary = at.session_state["last_result"]["final_json"]["score_summary"]
-                self.assertIn(
-                    f"{refreshed_summary['available_marks']}/100 maximum marks evaluated",
-                    partial_captions,
+                self.assertEqual(
+                    refreshed_summary["percentage"],
+                    refreshed_summary["obtained_marks"],
                 )
-                self.assertIn(
-                    f"{refreshed_summary['obtained_marks']}/{refreshed_summary['available_marks']} available marks",
-                    "\n".join(item.value for item in at.warning),
-                )
+                partial_rendered = "\n".join(item.value for item in at.markdown)
+                self.assertIn("FINAL EVALUATION SCORE", partial_rendered)
+                self.assertIn(f"{refreshed_summary['percentage']:g} / 100", partial_rendered)
+                self.assertNotIn("PROVISIONAL", partial_rendered)
+                self.assertNotIn("Response Completeness", partial_rendered)
 
                 stale_result = copy.deepcopy(first_result)
                 stale_result.pop("final_json")

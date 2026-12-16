@@ -272,9 +272,8 @@ def _is_current_evaluation(final_json: dict[str, Any]) -> bool:
     if summary.get("evaluation_status") != ("COMPLETE" if evaluated_count == len(PARAMETER_MARKS) else "PROVISIONAL"):
         return False
     if evaluated_count == len(PARAMETER_MARKS):
-        percentage = round(obtained_total, 2)
-        return summary.get("percentage") == percentage and available_total == 100
-    return summary.get("percentage") is None
+        return summary.get("percentage") == round(obtained_total, 2) and available_total == 100
+    return summary.get("percentage") == round(obtained_total, 2)
 
 
 def ensure_final_json(

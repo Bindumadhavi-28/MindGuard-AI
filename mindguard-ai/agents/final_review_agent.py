@@ -96,6 +96,11 @@ DOMAIN_ACTION_GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         ("trained medical responder", "first-aid lead", "medical responder"),
         ("emergency", "handoff", "location"),
     ),
+    "food_safety": (
+        ("food", "meal", "cafeteria", "canteen"),
+        ("food safety", "canteen manager", "food-safety officer"),
+        ("symptom", "medical assessment", "qualified medical responder", "do not taste"),
+    ),
     "student_safeguarding": (
         ("harassment", "bullying", "safeguarding", "ragging"),
         ("confidential", "privacy", "protective"),
