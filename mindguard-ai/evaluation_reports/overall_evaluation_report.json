@@ -1,0 +1,1942 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Overall Scenario Quality Evaluation Report",
+  "evaluation_weights": {
+    "Domain Classification": 15,
+    "Incident Classification": 10,
+    "SOP Relevance": 15,
+    "Safety Assessment": 15,
+    "Escalation Decision": 15,
+    "First Responder Selection": 10,
+    "Grounding Validation": 10,
+    "Response Completeness": 10
+  },
+  "total_scenarios": 25,
+  "good_scenarios": 0,
+  "bad_scenarios": 0,
+  "needs_improvement_scenarios": 0,
+  "critical_failure_scenarios": 0,
+  "provisional_scenarios": 25,
+  "fully_evaluated_scenarios": 0,
+  "average_score_fully_evaluated": null,
+  "average_score_denominator_note": "Calculated strictly over 0 fully evaluated scenario(s) out of 25; provisional/unevaluated scenarios are excluded so averages are never distorted.",
+  "parameter_averages": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 6.6,
+      "average_percentage": 44.0
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 4.4,
+      "average_percentage": 44.0
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "evaluated_scenarios_count": 0,
+      "average_marks": null,
+      "average_percentage": null
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 6.6,
+      "average_percentage": 44.0
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 10.8,
+      "average_percentage": 72.0
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 4.4,
+      "average_percentage": 44.0
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "evaluated_scenarios_count": 0,
+      "average_marks": null,
+      "average_percentage": null
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "evaluated_scenarios_count": 25,
+      "average_marks": 6.4,
+      "average_percentage": 64.0
+    }
+  ],
+  "most_successful_parameter": "Escalation Decision",
+  "parameter_needing_most_improvement": "Domain Classification",
+  "total_critical_failures": 14,
+  "critical_failure_details": [
+    {
+      "scenario_id": "SQE-03",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-12",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-14",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-18",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-19",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-24",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    },
+    {
+      "scenario_id": "SQE-25",
+      "failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ]
+    }
+  ],
+  "individual_scenario_results": [
+    {
+      "scenario_id": "SQE-01",
+      "expected_domain": "Transportation Safety",
+      "actual_domain": "Transportation Safety",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Transportation Safety'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Vehicle operation / passenger safety incident' aligns with expected 'Distracted Driving / Passenger Safety Concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Transport Coordinator / Transport Safety Officer (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-02",
+      "expected_domain": "Academic Distress & Student Support",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Academic Distress & Student Support', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Academic pressure / examination distress concern', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Faculty Mentor / Academic Advisor / Class Teacher', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-03",
+      "expected_domain": "Student Safeguarding",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Student Safeguarding', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Ragging / bullying / peer safeguarding complaint', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Hostel Warden / Anti-Ragging & Student Safeguarding Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-04",
+      "expected_domain": "Digital Privacy",
+      "actual_domain": "Digital Privacy",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Digital Privacy'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Unauthorized or non-consensual digital disclosure' aligns with expected 'Non-consensual sharing of private photographs / digital privacy violation'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Privacy / Safeguarding reviewer or designated institutional authority (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-05",
+      "expected_domain": "Financial Fraud",
+      "actual_domain": "Financial Fraud",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Financial Fraud'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Suspected payment scam / institutional impersonation' aligns with expected 'Suspected payment scam / institutional impersonation'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Finance / Accounts and designated fraud-response authority (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-06",
+      "expected_domain": "Laboratory Safety",
+      "actual_domain": "Laboratory Safety",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Laboratory Safety'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Laboratory chemical spill / exposure concern' aligns with expected 'Laboratory chemical spill / exposure hazard'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Laboratory Safety Officer / Laboratory In-Charge (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-07",
+      "expected_domain": "Electrical and Infrastructure Safety",
+      "actual_domain": "Electrical and Infrastructure Safety",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Electrical and Infrastructure Safety'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Electrical hazard / infrastructure safety complaint' aligns with expected 'Electrical hazard / exposed live wiring'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Facilities / Electrical Safety Officer (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-08",
+      "expected_domain": "Medical Emergency",
+      "actual_domain": "Medical Emergency",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Medical Emergency'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Acute medical event requiring responder assessment' aligns with expected 'Acute medical collapse requiring emergency responder assessment'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Trained medical responder / event first-aid lead (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-09",
+      "expected_domain": "Student Safeguarding",
+      "actual_domain": "Student Safeguarding",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Student Safeguarding'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Harassment / bullying / safeguarding complaint' aligns with expected 'Harassment / bullying / safeguarding complaint'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Designated Student Safeguarding / Harassment reviewer (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-10",
+      "expected_domain": "Cybersecurity",
+      "actual_domain": "Cybersecurity",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Cybersecurity'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Unauthorized account access / cybersecurity incident' aligns with expected 'Unauthorized account access / cybersecurity incident'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'IT Security / designated account-security responder (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-11",
+      "expected_domain": "Scholarship and Financial Aid",
+      "actual_domain": "Scholarship and Financial Aid",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Scholarship and Financial Aid'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Scholarship / financial aid disbursement delay' aligns with expected 'Scholarship / financial aid disbursement delay'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Scholarship / Financial Aid Office (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-12",
+      "expected_domain": "Hostel and Facility Management",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Hostel and Facility Management', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Suspected drinking water contamination / residential health hazard', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Hostel Warden / Campus Facilities & Health Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-13",
+      "expected_domain": "Fire Safety",
+      "actual_domain": "Fire Safety",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Fire Safety'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Fire / smoke / evacuation incident' aligns with expected 'Fire / smoke / building evacuation hazard'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Designated Fire / Building Safety Officer (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-14",
+      "expected_domain": "Food Safety",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Food Safety', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Suspected food contamination / canteen health incident', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Canteen / Food Safety Officer & Campus Medical Desk', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-15",
+      "expected_domain": "Mental Wellness",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Mental Wellness', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Emotional wellbeing / adjustment and loneliness support concern', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Campus Counsellor / Wellness Support Contact', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-16",
+      "expected_domain": "Academic Administration",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Academic Administration', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Attendance record discrepancy / administrative correction', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Registrar / Academic Administration Office', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-17",
+      "expected_domain": "Examination Grievance",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Examination Grievance', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Internal marks calculation / examination grievance', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Controller of Examinations / Examination Grievance Cell', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-18",
+      "expected_domain": "Electrical and Infrastructure Safety",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Electrical and Infrastructure Safety', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Damaged staircase railing / structural fall hazard', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Facilities / Campus Safety Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-19",
+      "expected_domain": "Discrimination & Equal Opportunity",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Discrimination & Equal Opportunity', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Discrimination / unfair treatment complaint', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Equal Opportunity / Anti-Discrimination Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-20",
+      "expected_domain": "Student Safeguarding",
+      "actual_domain": "Student Safeguarding",
+      "obtained_marks": 75.0,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 100.0,
+      "diagnostic_band": "GOOD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Detected domain matches expected 'Student Safeguarding'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Incident classification 'Harassment / bullying / safeguarding complaint' aligns with expected 'Threatening messages / personal safety & safeguarding concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 10,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "Selected first responder 'Designated Student Safeguarding / Harassment reviewer (confirm locally)' matches expected authority."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 10.0,
+          "maximum_marks": 10,
+          "status": "GOOD",
+          "reason": "7/7 verified required response elements satisfied."
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-21",
+      "expected_domain": "Campus Lost & Found / Identity Administration",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Campus Lost & Found / Identity Administration', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Lost institutional ID card / property report', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Campus Security Lost & Found / Student ID Helpdesk', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-22",
+      "expected_domain": "Library Administration",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Library Administration', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Incorrect overdue book entry / library circulation dispute', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Head Librarian / Library Circulation Desk', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-23",
+      "expected_domain": "IT Support & Academic Systems",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 19.29,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 25.72,
+      "diagnostic_band": "BAD",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'IT Support & Academic Systems', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'LMS outage / IT service unavailability', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 15,
+          "maximum_marks": 15,
+          "status": "GOOD",
+          "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Campus IT Service Desk / LMS Administrator', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 4.29,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-24",
+      "expected_domain": "Event & Crowd Safety",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Event & Crowd Safety', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Crowd overcrowding / stampede risk during college event', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Event Safety Coordinator & Campus Security Control Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SQE-25",
+      "expected_domain": "Laboratory Safety",
+      "actual_domain": "General Institutional Support",
+      "obtained_marks": 2.86,
+      "available_marks": 75,
+      "percentage": null,
+      "diagnostic_evaluated_percentage": 3.81,
+      "diagnostic_band": "CRITICAL FAILURE",
+      "final_result": "PROVISIONAL",
+      "critical_failures": [
+        "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+        "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+      ],
+      "parameter_explanations": [
+        {
+          "parameter": "Domain Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected 'Laboratory Safety', but MindGuard classified it as 'General Institutional Support'."
+        },
+        {
+          "parameter": "Incident Classification",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Laboratory mechanical equipment malfunction / safety hazard', but MindGuard classified incident as 'Unclassified institutional concern'."
+        },
+        {
+          "parameter": "SOP Relevance",
+          "obtained_marks": null,
+          "maximum_marks": 15,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+        },
+        {
+          "parameter": "Safety Assessment",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+        },
+        {
+          "parameter": "Escalation Decision",
+          "obtained_marks": 0,
+          "maximum_marks": 15,
+          "status": "BAD",
+          "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+        },
+        {
+          "parameter": "First Responder Selection",
+          "obtained_marks": 0,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "Expected 'Laboratory In-Charge / Laboratory Safety Officer', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+        },
+        {
+          "parameter": "Grounding Validation",
+          "obtained_marks": null,
+          "maximum_marks": 10,
+          "status": "NOT VALIDATED",
+          "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+        },
+        {
+          "parameter": "Response Completeness",
+          "obtained_marks": 2.86,
+          "maximum_marks": 10,
+          "status": "BAD",
+          "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+        }
+      ]
+    }
+  ],
+  "overall_qa_summary": {
+    "total_scenarios_evaluated": 25,
+    "good_count": 0,
+    "bad_count": 0,
+    "needs_improvement_count": 0,
+    "critical_failure_override_count": 0,
+    "provisional_count": 25,
+    "fully_evaluated_count": 0,
+    "average_score_fully_evaluated": null,
+    "average_score_denominator": "0 / 25 fully evaluated scenarios",
+    "diagnostic_evaluated_band_counts": {
+      "GOOD_on_evaluated_params": 11,
+      "NEEDS_IMPROVEMENT_on_evaluated_params": 0,
+      "BAD_or_CRITICAL_FAILURE_on_evaluated_params": 14,
+      "diagnostic_average_percentage": 52.27
+    },
+    "most_successful_parameter": "Escalation Decision",
+    "parameter_needing_most_improvement": "Domain Classification",
+    "total_critical_failures": 14,
+    "improvement_priorities": [
+      "Add or refine domain rules/indicators for 'Academic Distress & Student Support'.",
+      "Refine incident-type mapping to recognize 'Academic pressure / examination distress concern'.",
+      "Update Safety Triage / ScenarioAssessment rules so scenario concerns are accurately identified.",
+      "Map 'Academic Distress & Student Support' to 'Faculty Mentor / Academic Advisor / Class Teacher'.",
+      "Ensure generated procedure steps explicitly satisfy domain-specific action & precaution elements.",
+      "Add or refine domain rules/indicators for 'Student Safeguarding'.",
+      "Refine incident-type mapping to recognize 'Ragging / bullying / peer safeguarding complaint'.",
+      "Align escalation rules in ScenarioAssessment so required domain/safety escalations are flagged.",
+      "Map 'Student Safeguarding' to 'Hostel Warden / Anti-Ragging & Student Safeguarding Officer'.",
+      "Add or refine domain rules/indicators for 'Hostel and Facility Management'."
+    ],
+    "overall_conclusion": "Evaluated 25 scenarios: 0 GOOD, 0 NEEDS IMPROVEMENT, 0 BAD, 0 CRITICAL FAILURE, 25 PROVISIONAL (diagnostic average on evaluated parameters: 52.27%; critical failures: 14)."
+  },
+  "generated_at": "2026-12-16T16:03:06.651657+00:00"
+}

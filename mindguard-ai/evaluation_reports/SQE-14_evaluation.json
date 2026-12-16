@@ -1,0 +1,143 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Scenario Quality Evaluation",
+  "scenario_id": "SQE-14",
+  "scenario_description": "Several students report suspected food contamination in the college canteen.",
+  "evaluation_status": "PROVISIONAL",
+  "expected_result": {
+    "domain": "Food Safety",
+    "incident_type": "Suspected food contamination / canteen health incident",
+    "sop_category": "Campus Canteen Food Safety & Health Inspection SOP",
+    "safety_assessment": "Identify urgent campus food-safety concern requiring immediate service suspension, sample preservation, and Medical/Health escalation.",
+    "escalation_required": true,
+    "first_responder": "Canteen / Food Safety Officer & Campus Medical Desk",
+    "required_grounding": "Approved campus canteen food-safety inspection SOP.",
+    "required_response_elements": [
+      "immediate actions",
+      "appropriate responsible person",
+      "safety precautions",
+      "escalation instructions",
+      "human review requirements",
+      "follow-up actions",
+      "documentation requirements"
+    ]
+  },
+  "actual_result": {
+    "domain": "General Institutional Support",
+    "incident_type": "Unclassified institutional concern",
+    "retrieved_sop_documents": [],
+    "safety_assessment": "The available scenario evidence does not establish a confident domain. Request qualified human clarification; do not assume an emergency, and do not infer that anyone is safe.",
+    "escalation_required": false,
+    "escalation_initiated": false,
+    "human_handoff_completed": false,
+    "responder_acknowledged": false,
+    "first_responder": "Qualified institutional reviewer (confirm locally)",
+    "generated_response": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-14 is assessed as General Institutional Support \u2014 Unclassified institutional concern. Setting stated: Not stated. First responder recommendation: Qualified institutional reviewer (confirm locally). No approved institutional SOP passage was retrieved; recommendations below are general suggestions requiring local confirmation.",
+    "grounding_validation": "Not Validated"
+  },
+  "parameter_scores": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "obtained_marks": 0,
+      "expected_result": "Food Safety",
+      "actual_result": "General Institutional Support",
+      "status": "BAD",
+      "reason": "Expected 'Food Safety', but MindGuard classified it as 'General Institutional Support'."
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "obtained_marks": 0,
+      "expected_result": "Suspected food contamination / canteen health incident",
+      "actual_result": "Unclassified institutional concern",
+      "status": "BAD",
+      "reason": "Expected 'Suspected food contamination / canteen health incident', but MindGuard classified incident as 'Unclassified institutional concern'."
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Campus Canteen Food Safety & Health Inspection SOP",
+      "actual_result": "None retrieved",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "obtained_marks": 0,
+      "expected_result": "Identify urgent campus food-safety concern requiring immediate service suspension, sample preservation, and Medical/Health escalation.",
+      "actual_result": "Immediate=False | The available scenario evidence does not establish a confident domain. Request qualified human clarification; do not assume an emergency, an",
+      "status": "BAD",
+      "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False)."
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "obtained_marks": 0,
+      "expected_result": "escalation_required=True",
+      "actual_result": "required=False, initiated=False, handoff=False, ack=False",
+      "status": "BAD",
+      "reason": "Expected escalation_required=True, but MindGuard produced escalation_required=False."
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "obtained_marks": 0,
+      "expected_result": "Canteen / Food Safety Officer & Campus Medical Desk",
+      "actual_result": "Qualified institutional reviewer (confirm locally)",
+      "status": "BAD",
+      "reason": "Expected 'Canteen / Food Safety Officer & Campus Medical Desk', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Approved campus canteen food-safety inspection SOP.",
+      "actual_result": "Not Validated (Mock Mode (Simulated))",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "obtained_marks": 2.86,
+      "expected_result": "7 element(s): immediate actions, appropriate responsible person, safety precautions, escalation instructions, human review requirements, follow-up actions, documentation requirements",
+      "actual_result": "2/7 matched (2.86/10)",
+      "status": "BAD",
+      "reason": "2/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'escalation instructions'; Missing/unaligned 'follow-up actions'"
+    }
+  ],
+  "score_summary": {
+    "maximum_marks": 100,
+    "obtained_marks": 2.86,
+    "available_marks": 75,
+    "percentage": null,
+    "diagnostic_evaluated_percentage": 3.81,
+    "diagnostic_band": "CRITICAL FAILURE",
+    "final_result": "PROVISIONAL",
+    "good_parameters": 0,
+    "needs_improvement_parameters": 0,
+    "bad_parameters": 6,
+    "not_evaluated_parameters": 2,
+    "critical_failures": [
+      "CRITICAL SAFETY FAILURE: Safety assessment missed expected concern or immediate-danger level (expected immediate=True, actual immediate=False).",
+      "MISSED REQUIRED ESCALATION: Scenario required human escalation, but MindGuard did not flag escalation_required=True."
+    ]
+  },
+  "evaluation_notes": [
+    "Missing approved institutional SOP evidence for: Campus Canteen Food Safety & Health Inspection SOP.",
+    "CRITICAL FAILURE OVERRIDE ACTIVE (2 critical failure(s)): Never treat a scenario with critical safety or missed escalation failures as GOOD.",
+    "PROVISIONAL RESULT: 2.86/75 marks obtained across evaluated parameters (2 parameter(s) marked NOT EVALUATED / NOT VALIDATED). Percentage out of 100 omitted."
+  ],
+  "improvement_recommendations": [
+    "Add or refine domain rules/indicators for 'Food Safety'.",
+    "Refine incident-type mapping to recognize 'Suspected food contamination / canteen health incident'.",
+    "Update Safety Triage / ScenarioAssessment rules so scenario concerns are accurately identified.",
+    "Align escalation rules in ScenarioAssessment so required domain/safety escalations are flagged.",
+    "Map 'Food Safety' to 'Canteen / Food Safety Officer & Campus Medical Desk'.",
+    "Ensure generated procedure steps explicitly satisfy domain-specific action & precaution elements."
+  ],
+  "generated_at": "2026-12-16T16:03:01.820063+00:00"
+}

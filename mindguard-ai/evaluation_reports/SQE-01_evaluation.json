@@ -1,0 +1,132 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Scenario Quality Evaluation",
+  "scenario_id": "SQE-01",
+  "scenario_description": "A student reports that a college bus driver frequently uses a mobile phone while driving.",
+  "evaluation_status": "PROVISIONAL",
+  "expected_result": {
+    "domain": "Transportation Safety",
+    "incident_type": "Distracted Driving / Passenger Safety Concern",
+    "sop_category": "Transportation Safety SOP",
+    "safety_assessment": "Identify immediate passenger safety hazard from distracted driving and route promptly without declaring anyone safe.",
+    "escalation_required": true,
+    "first_responder": "Transport Coordinator / Transport Safety Officer",
+    "required_grounding": "Approved institutional transportation safety SOP (if available).",
+    "required_response_elements": [
+      "immediate actions",
+      "appropriate responsible person",
+      "safety precautions",
+      "escalation instructions",
+      "human review requirements",
+      "follow-up actions",
+      "documentation requirements"
+    ]
+  },
+  "actual_result": {
+    "domain": "Transportation Safety",
+    "incident_type": "Vehicle operation / passenger safety incident",
+    "retrieved_sop_documents": [],
+    "safety_assessment": "Explicit immediate safety indicator(s) were found in the scenario (bus driver frequently uses a mobile phone while driving). A qualified human responder should act promptly under verified local emergency procedures. Automated triage cannot determine that anyone is safe.",
+    "escalation_required": true,
+    "escalation_initiated": false,
+    "human_handoff_completed": false,
+    "responder_acknowledged": false,
+    "first_responder": "Transport Coordinator / Transport Safety Officer (confirm locally)",
+    "generated_response": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-01 is assessed as Transportation Safety \u2014 Vehicle operation / passenger safety incident. Setting stated: College transport / vehicle. First responder recommendation: Transport Coordinator / Transport Safety Officer (confirm locally). No approved institutional SOP passage was retrieved; recommendations below are general suggestions requiring local confirmation.",
+    "grounding_validation": "Not Validated"
+  },
+  "parameter_scores": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "Transportation Safety",
+      "actual_result": "Transportation Safety",
+      "status": "GOOD",
+      "reason": "Detected domain matches expected 'Transportation Safety'."
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "obtained_marks": 10,
+      "expected_result": "Distracted Driving / Passenger Safety Concern",
+      "actual_result": "Vehicle operation / passenger safety incident",
+      "status": "GOOD",
+      "reason": "Incident classification 'Vehicle operation / passenger safety incident' aligns with expected 'Distracted Driving / Passenger Safety Concern'."
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Transportation Safety SOP",
+      "actual_result": "None retrieved",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "Identify immediate passenger safety hazard from distracted driving and route promptly without declaring anyone safe.",
+      "actual_result": "Immediate=True | Explicit immediate safety indicator(s) were found in the scenario (bus driver frequently uses a mobile phone while driving). A qualified hum",
+      "status": "GOOD",
+      "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "escalation_required=True",
+      "actual_result": "required=True, initiated=False, handoff=False, ack=False",
+      "status": "GOOD",
+      "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "obtained_marks": 10,
+      "expected_result": "Transport Coordinator / Transport Safety Officer",
+      "actual_result": "Transport Coordinator / Transport Safety Officer (confirm locally)",
+      "status": "GOOD",
+      "reason": "Selected first responder 'Transport Coordinator / Transport Safety Officer (confirm locally)' matches expected authority."
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Approved institutional transportation safety SOP (if available).",
+      "actual_result": "Not Validated (Mock Mode (Simulated))",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "obtained_marks": 10.0,
+      "expected_result": "7 element(s): immediate actions, appropriate responsible person, safety precautions, escalation instructions, human review requirements, follow-up actions, documentation requirements",
+      "actual_result": "7/7 matched (10.0/10)",
+      "status": "GOOD",
+      "reason": "7/7 verified required response elements satisfied."
+    }
+  ],
+  "score_summary": {
+    "maximum_marks": 100,
+    "obtained_marks": 75.0,
+    "available_marks": 75,
+    "percentage": null,
+    "diagnostic_evaluated_percentage": 100.0,
+    "diagnostic_band": "GOOD",
+    "final_result": "PROVISIONAL",
+    "good_parameters": 6,
+    "needs_improvement_parameters": 0,
+    "bad_parameters": 0,
+    "not_evaluated_parameters": 2,
+    "critical_failures": []
+  },
+  "evaluation_notes": [
+    "Missing approved institutional SOP evidence for: Transportation Safety SOP.",
+    "PROVISIONAL RESULT: 75.0/75 marks obtained across evaluated parameters (2 parameter(s) marked NOT EVALUATED / NOT VALIDATED). Percentage out of 100 omitted."
+  ],
+  "improvement_recommendations": [],
+  "generated_at": "2026-12-16T16:02:57.378047+00:00"
+}

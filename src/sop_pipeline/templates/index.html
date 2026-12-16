@@ -328,6 +328,7 @@
       flex-shrink: 0; z-index: 1; font-size: 0.72rem; font-weight: 800;
     }
     .step-dot.pending { background: #ffffff; color: #94a3b8; border: 2px solid #cbd5e1; }
+    .step-dot.incomplete { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
     .step-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
     .step-sub { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
 
@@ -335,6 +336,11 @@
     .badge-grounded {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .badge-grounding-incomplete {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border);
       padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
     }
     .rec-box {
@@ -567,8 +573,8 @@
                 </h2>
                 <span class="muted">Privacy Checked</span>
               </div>
-              <div class="muted" style="margin-bottom:8px;">Enter a fictional mental wellness scenario below (real student, patient, or personal identifiers are blocked):</div>
-              <textarea id="scenario-input" rows="4" placeholder="Example: A fictional engineering student feels overwhelmed with exams, has trouble sleeping, and expresses hopelessness..."></textarea>
+              <div class="muted" style="margin-bottom:8px;">Enter a fictional institutional scenario below. The system will detect its domain (real student, patient, or personal identifiers are blocked):</div>
+              <textarea id="scenario-input" rows="4" placeholder="Example: A student reports that private messages were shared online without consent..."></textarea>
 
               <div id="dash-groq-key-wrap" style="display:none; margin-top:10px;">
                 <input id="dash-groq-key" type="password" placeholder="Optional GROQ_API_KEY (if not set in .env)" autocomplete="off" />
@@ -607,9 +613,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   AI Response
                 </h2>
-                <span class="badge-grounded">
+                <span id="ai-grounding-status" class="badge-grounding-incomplete">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  Grounded in Official Sources
+                  SOP grounding not validated
                 </span>
               </div>
 
@@ -625,6 +631,10 @@
                 <h3>Detailed Guidance</h3>
                 <ul id="ai-guidance-list"></ul>
               </div>
+              <div class="guidance-box">
+                <h3>Scenario-Specific Procedure</h3>
+                <div id="ai-procedure-details"></div>
+              </div>
 
               <div class="sources-bar">
                 <div>
@@ -633,6 +643,8 @@
                 </div>
                 <a href="#" class="btn-soft" onclick="switchView('knowledge'); return false;">View Details &rarr;</a>
               </div>
+              <div id="ai-final-review" class="muted" style="margin-top:10px;"></div>
+              <div id="ai-policy-gap" class="muted" style="margin-top:6px;"></div>
             </div>
 
             <div class="two-col">
@@ -644,6 +656,7 @@
                   </h2>
                 </div>
                 <div class="kv-row"><span class="kv-key">Scenario Type</span><strong id="ki-type">-</strong></div>
+                <div class="kv-row"><span class="kv-key">Secondary Concerns</span><span id="ki-secondary">-</span></div>
                 <div class="kv-row"><span class="kv-key">Risk Level</span><span><span id="ki-risk" class="risk-badge risk-Low">Waiting</span></span></div>
                 <div class="kv-row"><span class="kv-key">Action</span><span id="ki-action">-</span></div>
                 <div class="kv-row"><span class="kv-key">Escalate If</span><span id="ki-escalate">-</span></div>
@@ -977,9 +990,10 @@
 
       document.getElementById('workflow-stepper').innerHTML = (data.workflow || []).map(w => {
         const isPending = w.state === 'pending';
+        const isIncomplete = w.state === 'incomplete' || w.state === 'blocked';
         return `
           <li class="step-row">
-            <div class="step-dot ${isPending ? 'pending' : ''}">${isPending ? '&bull;' : '&#10003;'}</div>
+            <div class="step-dot ${isPending ? 'pending' : (isIncomplete ? 'incomplete' : '')}">${isPending ? '&bull;' : (isIncomplete ? '!' : '&#10003;')}</div>
             <div>
               <div class="step-name">${escapeHtml(w.agent)}</div>
               <div class="step-sub">${escapeHtml(w.detail)}</div>
@@ -1018,6 +1032,7 @@
       if (!data.has_result) {
         document.getElementById('ai-rec-action').textContent = 'Waiting for input — enter a fictional scenario on the left and click Run Assessment. Real student, patient, or personal identifiers are automatically checked and blocked.';
         document.getElementById('ai-guidance-list').innerHTML = '<li><strong>Synthetic Guard Active:</strong> No pre-built personal or patient cases are loaded.</li>';
+        document.getElementById('ai-procedure-details').textContent = '';
         document.getElementById('ai-sources-chips').innerHTML = '<span class="muted">Retrieved after assessment</span>';
         document.getElementById('ki-type').textContent = '-';
         document.getElementById('ki-risk').textContent = 'Waiting';
@@ -1025,6 +1040,11 @@
         document.getElementById('ki-action').textContent = '-';
         document.getElementById('ki-escalate').textContent = '-';
         document.getElementById('ki-privacy').textContent = 'Guard Active';
+        document.getElementById('ki-secondary').textContent = '-';
+        document.getElementById('ai-grounding-status').textContent = 'SOP grounding not validated';
+        document.getElementById('ai-grounding-status').className = 'badge-grounding-incomplete';
+        document.getElementById('ai-final-review').textContent = '';
+        document.getElementById('ai-policy-gap').textContent = '';
         document.getElementById('dash-audit-logs').innerHTML = '<div class="muted">No assessment logged yet.</div>';
         return;
       }
@@ -1033,12 +1053,47 @@
       document.getElementById('ai-guidance-list').innerHTML = (data.response.guidance || []).map(g =>
         `<li><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.text)}</li>`
       ).join('');
+      const procedure = data.response.procedure || {};
+      const procedureFields = [
+        ['Scenario summary', procedure.scenario_summary],
+        ['Identified concern', procedure.identified_concern],
+        ['First responder', procedure.first_responder],
+        ['Immediate protective actions', procedure.immediate_protective_actions],
+        ['Evidence preservation', procedure.evidence_preservation],
+        ['Responsible authorities', procedure.responsible_authorities],
+        ['Institutional reporting', procedure.institutional_reporting],
+        ['Platform reporting', procedure.platform_reporting],
+        ['Escalation conditions', procedure.escalation_conditions],
+        ['Follow-up actions', procedure.follow_up_actions],
+        ['Human review', procedure.human_review_required ? 'Required' : 'Not specified'],
+        ['Evidence limitation', procedure.source_note],
+      ].filter(([, value]) => value && value.length !== 0);
+      document.getElementById('ai-procedure-details').innerHTML = procedureFields.map(([label, value]) => {
+        const detail = Array.isArray(value) ? value.join('; ') : String(value);
+        return `<div style="margin-top:5px;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(detail)}</div>`;
+      }).join('');
 
-      document.getElementById('ai-sources-chips').innerHTML = (data.response.sources || []).map(s =>
+      const sourceList = data.response.sources || [];
+      document.getElementById('ai-sources-chips').innerHTML = sourceList.map(s =>
         `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title.split('(')[0].slice(0, 32))}</a>`
       ).join('');
+      if (!sourceList.length) {
+        document.getElementById('ai-sources-chips').textContent = 'No directly relevant SOP sources retrieved';
+      }
 
-      document.getElementById('ki-type').textContent = data.key_info.scenario_type;
+      const review = data.final_review || {};
+      const groundingStatus = review.grounding_validated ? 'SOP Grounding: Validated' : 'SOP Grounding: Not validated';
+      const groundingEl = document.getElementById('ai-grounding-status');
+      groundingEl.textContent = groundingStatus;
+      groundingEl.className = review.grounding_validated ? 'badge-grounded' : 'badge-grounding-incomplete';
+      document.getElementById('ai-final-review').textContent =
+        `Procedure: ${review.completeness_passed ? 'Complete' : 'Incomplete'} | Final Review: ${review.status || 'Not run'} | Qualified human review required.`;
+      document.getElementById('ai-policy-gap').textContent =
+        (review.missing_requirements || []).join(' ');
+
+      document.getElementById('ki-type').textContent = data.key_info.primary_domain || data.key_info.scenario_type;
+      document.getElementById('ki-secondary').textContent =
+        (data.key_info.secondary_concerns || []).join(', ') || 'None identified';
       const riskEl = document.getElementById('ki-risk');
       riskEl.textContent = data.key_info.risk_level;
       riskEl.className = `risk-badge risk-${data.key_info.risk_level}`;

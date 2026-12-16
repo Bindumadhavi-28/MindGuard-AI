@@ -32,13 +32,13 @@ class TestMindGuardRetrieval(unittest.TestCase):
     def test_sop_retrieval_agent_includes_uploaded_txt_document(self) -> None:
         uploaded = parse_uploaded_document(
             "campus_workshop_note.txt",
-            b"Fictional workshop safety procedure: involve duty safety officer immediately for any lab distress.",
+            b"Fictional laboratory chemical spill safety note: keep people away and notify trained laboratory safety staff.",
         )
         self.assertEqual(uploaded["verification_status"], "Unverified Uploaded Document")
 
         intake = run_intake_agent(
-            scenario_description="Fictional student experiences acute distress during evening engineering workshop lab.",
-            category="General Support",
+            scenario_description="An unidentified chemical spill is reported in a fictional engineering laboratory.",
+            category=None,
         )
         triage = run_safety_triage_agent(intake)
         retrieval = run_sop_retrieval_agent(

@@ -1,0 +1,124 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Scenario Quality Evaluation",
+  "scenario_id": "SQE-CUSTOM-01",
+  "scenario_description": "Several students report that their college bus driver frequently uses a mobile phone while driving. They submit a complaint to the college transport coordinator and request action to protect students.\n",
+  "evaluation_status": "PROVISIONAL",
+  "expected_result": {
+    "domain": "",
+    "incident_type": "",
+    "sop_category": "",
+    "safety_assessment": "",
+    "escalation_required": null,
+    "first_responder": "",
+    "required_grounding": "",
+    "required_response_elements": []
+  },
+  "actual_result": {
+    "domain": "Transportation Safety",
+    "incident_type": "Vehicle operation / passenger safety incident",
+    "retrieved_sop_documents": [],
+    "safety_assessment": "Explicit immediate safety indicator(s) were found in the scenario (bus driver frequently uses a mobile phone while driving). A qualified human responder should act promptly under verified local emergency procedures. Automated triage cannot determine that anyone is safe.",
+    "escalation_required": true,
+    "escalation_initiated": false,
+    "human_handoff_completed": false,
+    "responder_acknowledged": false,
+    "first_responder": "Transport Coordinator / Transport Safety Officer (confirm locally)",
+    "generated_response": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-CUSTOM-01 is assessed as Transportation Safety \u2014 Vehicle operation / passenger safety incident. Setting stated: College transport / vehicle. First responder recommendation: Transport Coordinator / Transport Safety Officer (confirm locally). No approved institutional SOP passage was retrieved; recommendations below are general suggestions requiring local confirmation.",
+    "grounding_validation": "Not Validated"
+  },
+  "parameter_scores": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "Transportation Safety",
+      "status": "NOT EVALUATED",
+      "reason": "Expected domain was not provided; cannot score automatically."
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "Vehicle operation / passenger safety incident",
+      "status": "NOT EVALUATED",
+      "reason": "Expected incident type was not provided."
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Verified Approved SOP",
+      "actual_result": "None retrieved",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "Explicit immediate safety indicator(s) were found in the scenario (bus driver frequently uses a mobile phone while driving). A qualified human responder should act promptly under verified local emergency procedures. Automated triage cannot determine that anyone is safe.",
+      "status": "NOT EVALUATED",
+      "reason": "Expected safety assessment criteria were not provided."
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "required=True, initiated=False, handoff=False, ack=False",
+      "status": "NOT EVALUATED",
+      "reason": "Expected escalation requirement was not provided."
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "Transport Coordinator / Transport Safety Officer (confirm locally)",
+      "status": "NOT EVALUATED",
+      "reason": "Expected first responder was not provided."
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Valid Approved SOP Grounding",
+      "actual_result": "Not Validated (Mock Mode (Simulated))",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Not Provided",
+      "actual_result": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-CUSTOM-01 is assessed as Transportation Safety \u2014 Vehicle operation / pa",
+      "status": "NOT EVALUATED",
+      "reason": "No verified required response elements were provided."
+    }
+  ],
+  "score_summary": {
+    "maximum_marks": 100,
+    "obtained_marks": 0,
+    "available_marks": 0,
+    "percentage": null,
+    "diagnostic_evaluated_percentage": null,
+    "diagnostic_band": "PROVISIONAL",
+    "final_result": "PROVISIONAL",
+    "good_parameters": 0,
+    "needs_improvement_parameters": 0,
+    "bad_parameters": 0,
+    "not_evaluated_parameters": 8,
+    "critical_failures": []
+  },
+  "evaluation_notes": [
+    "Missing approved institutional SOP evidence for: SQE-CUSTOM-01.",
+    "PROVISIONAL RESULT: 0/0 marks obtained across evaluated parameters (8 parameter(s) marked NOT EVALUATED / NOT VALIDATED). Percentage out of 100 omitted."
+  ],
+  "improvement_recommendations": [],
+  "generated_at": "2026-12-16T16:02:53.990867+00:00"
+}

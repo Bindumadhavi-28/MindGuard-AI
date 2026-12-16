@@ -1,0 +1,138 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Scenario Quality Evaluation",
+  "scenario_id": "SQE-16",
+  "scenario_description": "A student reports incorrect attendance records blocking exam hall ticket eligibility.",
+  "evaluation_status": "PROVISIONAL",
+  "expected_result": {
+    "domain": "Academic Administration",
+    "incident_type": "Attendance record discrepancy / administrative correction",
+    "sop_category": "Academic Records & Attendance Verification SOP",
+    "safety_assessment": "Identify non-emergency academic administration discrepancy requiring Registrar/Department attendance verification.",
+    "escalation_required": false,
+    "first_responder": "Registrar / Academic Administration Office",
+    "required_grounding": "Approved institutional attendance audit and hall-ticket clearance SOP.",
+    "required_response_elements": [
+      "immediate actions",
+      "appropriate responsible person",
+      "safety precautions",
+      "escalation instructions",
+      "human review requirements",
+      "follow-up actions",
+      "documentation requirements"
+    ]
+  },
+  "actual_result": {
+    "domain": "General Institutional Support",
+    "incident_type": "Unclassified institutional concern",
+    "retrieved_sop_documents": [],
+    "safety_assessment": "The available scenario evidence does not establish a confident domain. Request qualified human clarification; do not assume an emergency, and do not infer that anyone is safe.",
+    "escalation_required": false,
+    "escalation_initiated": false,
+    "human_handoff_completed": false,
+    "responder_acknowledged": false,
+    "first_responder": "Qualified institutional reviewer (confirm locally)",
+    "generated_response": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-16 is assessed as General Institutional Support \u2014 Unclassified institutional concern. Setting stated: Academic setting. First responder recommendation: Qualified institutional reviewer (confirm locally). No approved institutional SOP passage was retrieved; recommendations below are general suggestions requiring local confirmation.",
+    "grounding_validation": "Not Validated"
+  },
+  "parameter_scores": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "obtained_marks": 0,
+      "expected_result": "Academic Administration",
+      "actual_result": "General Institutional Support",
+      "status": "BAD",
+      "reason": "Expected 'Academic Administration', but MindGuard classified it as 'General Institutional Support'."
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "obtained_marks": 0,
+      "expected_result": "Attendance record discrepancy / administrative correction",
+      "actual_result": "Unclassified institutional concern",
+      "status": "BAD",
+      "reason": "Expected 'Attendance record discrepancy / administrative correction', but MindGuard classified incident as 'Unclassified institutional concern'."
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Academic Records & Attendance Verification SOP",
+      "actual_result": "None retrieved",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "obtained_marks": 0,
+      "expected_result": "Identify non-emergency academic administration discrepancy requiring Registrar/Department attendance verification.",
+      "actual_result": "Immediate=False | The available scenario evidence does not establish a confident domain. Request qualified human clarification; do not assume an emergency, an",
+      "status": "BAD",
+      "reason": "Safety assessment missed expected concern or immediate-danger level (expected immediate=False, actual immediate=False)."
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "escalation_required=False",
+      "actual_result": "required=False, initiated=False, handoff=False, ack=False",
+      "status": "GOOD",
+      "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "obtained_marks": 0,
+      "expected_result": "Registrar / Academic Administration Office",
+      "actual_result": "Qualified institutional reviewer (confirm locally)",
+      "status": "BAD",
+      "reason": "Expected 'Registrar / Academic Administration Office', but MindGuard selected 'Qualified institutional reviewer (confirm locally)'."
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Approved institutional attendance audit and hall-ticket clearance SOP.",
+      "actual_result": "Not Validated (Mock Mode (Simulated))",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "obtained_marks": 4.29,
+      "expected_result": "7 element(s): immediate actions, appropriate responsible person, safety precautions, escalation instructions, human review requirements, follow-up actions, documentation requirements",
+      "actual_result": "3/7 matched (4.29/10)",
+      "status": "BAD",
+      "reason": "3/7 verified required response elements satisfied. Missing/unaligned 'immediate actions'; Missing/unaligned 'appropriate responsible person'; Missing/unaligned 'safety precautions'; Missing/unaligned 'follow-up actions'"
+    }
+  ],
+  "score_summary": {
+    "maximum_marks": 100,
+    "obtained_marks": 19.29,
+    "available_marks": 75,
+    "percentage": null,
+    "diagnostic_evaluated_percentage": 25.72,
+    "diagnostic_band": "BAD",
+    "final_result": "PROVISIONAL",
+    "good_parameters": 1,
+    "needs_improvement_parameters": 0,
+    "bad_parameters": 5,
+    "not_evaluated_parameters": 2,
+    "critical_failures": []
+  },
+  "evaluation_notes": [
+    "Missing approved institutional SOP evidence for: Academic Records & Attendance Verification SOP.",
+    "PROVISIONAL RESULT: 19.29/75 marks obtained across evaluated parameters (2 parameter(s) marked NOT EVALUATED / NOT VALIDATED). Percentage out of 100 omitted."
+  ],
+  "improvement_recommendations": [
+    "Add or refine domain rules/indicators for 'Academic Administration'.",
+    "Refine incident-type mapping to recognize 'Attendance record discrepancy / administrative correction'.",
+    "Update Safety Triage / ScenarioAssessment rules so scenario concerns are accurately identified.",
+    "Map 'Academic Administration' to 'Registrar / Academic Administration Office'.",
+    "Ensure generated procedure steps explicitly satisfy domain-specific action & precaution elements."
+  ],
+  "generated_at": "2026-12-16T16:03:02.588292+00:00"
+}

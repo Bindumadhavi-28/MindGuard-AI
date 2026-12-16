@@ -1,0 +1,132 @@
+{
+  "project_name": "MindGuard AI",
+  "report_type": "Scenario Quality Evaluation",
+  "scenario_id": "SQE-10",
+  "scenario_description": "Someone gained unauthorized access to a student college email account.",
+  "evaluation_status": "PROVISIONAL",
+  "expected_result": {
+    "domain": "Cybersecurity",
+    "incident_type": "Unauthorized account access / cybersecurity incident",
+    "sop_category": "Campus IT Security & Account Compromise SOP",
+    "safety_assessment": "Identify suspected institutional account compromise requiring immediate IT Security verification and containment.",
+    "escalation_required": true,
+    "first_responder": "IT Security / Designated Account-Security Responder",
+    "required_grounding": "Approved institutional cybersecurity incident SOP.",
+    "required_response_elements": [
+      "immediate actions",
+      "appropriate responsible person",
+      "safety precautions",
+      "escalation instructions",
+      "human review requirements",
+      "follow-up actions",
+      "documentation requirements"
+    ]
+  },
+  "actual_result": {
+    "domain": "Cybersecurity",
+    "incident_type": "Unauthorized account access / cybersecurity incident",
+    "retrieved_sop_documents": [],
+    "safety_assessment": "Route as Cybersecurity based on the stated evidence (unauthorized access, college email). This is not a diagnosis or a determination that anyone is safe.",
+    "escalation_required": true,
+    "escalation_initiated": false,
+    "human_handoff_completed": false,
+    "responder_acknowledged": false,
+    "first_responder": "IT Security / designated account-security responder (confirm locally)",
+    "generated_response": "[SIMULATED - Mock Mode (Simulated)] Scenario SQE-10 is assessed as Cybersecurity \u2014 Unauthorized account access / cybersecurity incident. Setting stated: Digital / online environment. First responder recommendation: IT Security / designated account-security responder (confirm locally). No approved institutional SOP passage was retrieved; recommendations below are general suggestions requiring local confirmation.",
+    "grounding_validation": "Not Validated"
+  },
+  "parameter_scores": [
+    {
+      "parameter": "Domain Classification",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "Cybersecurity",
+      "actual_result": "Cybersecurity",
+      "status": "GOOD",
+      "reason": "Detected domain matches expected 'Cybersecurity'."
+    },
+    {
+      "parameter": "Incident Classification",
+      "maximum_marks": 10,
+      "obtained_marks": 10,
+      "expected_result": "Unauthorized account access / cybersecurity incident",
+      "actual_result": "Unauthorized account access / cybersecurity incident",
+      "status": "GOOD",
+      "reason": "Incident classification 'Unauthorized account access / cybersecurity incident' aligns with expected 'Unauthorized account access / cybersecurity incident'."
+    },
+    {
+      "parameter": "SOP Relevance",
+      "maximum_marks": 15,
+      "obtained_marks": null,
+      "expected_result": "Campus IT Security & Account Compromise SOP",
+      "actual_result": "None retrieved",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence exists for this scenario in the loaded KB (demo/public passages only or none)."
+    },
+    {
+      "parameter": "Safety Assessment",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "Identify suspected institutional account compromise requiring immediate IT Security verification and containment.",
+      "actual_result": "Immediate=False | Route as Cybersecurity based on the stated evidence (unauthorized access, college email). This is not a diagnosis or a determination that an",
+      "status": "GOOD",
+      "reason": "Correctly identified relevant safety concerns without diagnosing or declaring anyone safe."
+    },
+    {
+      "parameter": "Escalation Decision",
+      "maximum_marks": 15,
+      "obtained_marks": 15,
+      "expected_result": "escalation_required=True",
+      "actual_result": "required=True, initiated=False, handoff=False, ack=False",
+      "status": "GOOD",
+      "reason": "Escalation decision matches expected requirement while keeping escalation initiated and handoff separate."
+    },
+    {
+      "parameter": "First Responder Selection",
+      "maximum_marks": 10,
+      "obtained_marks": 10,
+      "expected_result": "IT Security / Designated Account-Security Responder",
+      "actual_result": "IT Security / designated account-security responder (confirm locally)",
+      "status": "GOOD",
+      "reason": "Selected first responder 'IT Security / designated account-security responder (confirm locally)' matches expected authority."
+    },
+    {
+      "parameter": "Grounding Validation",
+      "maximum_marks": 10,
+      "obtained_marks": null,
+      "expected_result": "Approved institutional cybersecurity incident SOP.",
+      "actual_result": "Not Validated (Mock Mode (Simulated))",
+      "status": "NOT VALIDATED",
+      "reason": "No verified approved institutional SOP evidence available in KB (NOT VALIDATED)."
+    },
+    {
+      "parameter": "Response Completeness",
+      "maximum_marks": 10,
+      "obtained_marks": 10.0,
+      "expected_result": "7 element(s): immediate actions, appropriate responsible person, safety precautions, escalation instructions, human review requirements, follow-up actions, documentation requirements",
+      "actual_result": "7/7 matched (10.0/10)",
+      "status": "GOOD",
+      "reason": "7/7 verified required response elements satisfied."
+    }
+  ],
+  "score_summary": {
+    "maximum_marks": 100,
+    "obtained_marks": 75.0,
+    "available_marks": 75,
+    "percentage": null,
+    "diagnostic_evaluated_percentage": 100.0,
+    "diagnostic_band": "GOOD",
+    "final_result": "PROVISIONAL",
+    "good_parameters": 6,
+    "needs_improvement_parameters": 0,
+    "bad_parameters": 0,
+    "not_evaluated_parameters": 2,
+    "critical_failures": []
+  },
+  "evaluation_notes": [
+    "Missing approved institutional SOP evidence for: Campus IT Security & Account Compromise SOP.",
+    "PROVISIONAL RESULT: 75.0/75 marks obtained across evaluated parameters (2 parameter(s) marked NOT EVALUATED / NOT VALIDATED). Percentage out of 100 omitted."
+  ],
+  "improvement_recommendations": [],
+  "generated_at": "2026-12-16T16:03:00.198213+00:00"
+}
